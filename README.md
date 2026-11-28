@@ -202,10 +202,10 @@ interface DefineConfigOptions {
 	vue?: boolean | { a11y?: boolean } // default: false
 
 	// Enable React-specific lint rules
-	react?: boolean | { compiler?: boolean } // default: false
+	react?: boolean // default: false
 
 	// Enable Next.js-specific lint rules (also enables React rules)
-	nextjs?: boolean | { compiler?: boolean } // default: false
+	nextjs?: boolean // default: false
 
 	// Enable TanStack Query lint rules
 	query?: boolean // default: false
@@ -328,7 +328,8 @@ export default defineConfig({
 #### Opinionated Mode
 
 Opinionated rules are disabled by default. When enabled, they add stricter
-conventions such as filename casing and `Array.forEach` restrictions:
+conventions such as filename casing and `Array.forEach` restrictions.
+Combined with `vitest`, they also require blank lines around test blocks:
 
 ```typescript
 export default defineConfig({
@@ -342,8 +343,8 @@ You can merge additional raw `OxlintConfig` objects into the final config
 using the `extends` option:
 
 ```typescript
-import { defineConfig } from 'oxc-config-fans/oxlint'
 import type { OxlintConfig } from 'oxlint'
+import { defineConfig } from 'oxc-config-fans/oxlint'
 
 const overrides: OxlintConfig = {
 	rules: {
@@ -386,12 +387,7 @@ export default defineConfig({
 
 #### React
 
-Enable React and React Compiler lint rules
-(`eslint-plugin-react-hooks` required):
-
-```bash
-pnpm add -D eslint-plugin-react-hooks
-```
+Enable React and React Compiler lint rules:
 
 ```typescript
 export default defineConfig({
@@ -399,36 +395,25 @@ export default defineConfig({
 })
 ```
 
-React Compiler rules are enabled by default when React is active.
-You can opt out:
+React Compiler rules are native in oxlint, so `eslint-plugin-react-hooks`
+is no longer required. The `compiler` option is deprecated and has no effect.
+To disable specific rules, override them via `extends`:
 
 ```typescript
 export default defineConfig({
-	react: { compiler: false },
+	react: true,
+	extends: [{ rules: { 'react/set-state-in-effect': 'off' } }],
 })
 ```
 
 #### Next.js
 
 Full compatibility with [Next.js][nextjs], automatically enabling React rules
-alongside Next.js-specific rules (`eslint-plugin-react-hooks` required):
-
-```bash
-pnpm add -D eslint-plugin-react-hooks
-```
+alongside Next.js-specific rules:
 
 ```typescript
 export default defineConfig({
 	nextjs: true,
-})
-```
-
-React Compiler rules are enabled by default when Next.js is active.
-You can opt out:
-
-```typescript
-export default defineConfig({
-	nextjs: { compiler: false },
 })
 ```
 

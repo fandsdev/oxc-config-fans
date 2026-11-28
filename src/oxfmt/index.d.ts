@@ -1,7 +1,7 @@
 import type { OxfmtConfig } from 'oxfmt'
 
 // Re-export OxfmtConfig to support composite
-export type { OxfmtConfig }
+export type { OxfmtConfig } from 'oxfmt'
 
 interface DefineConfigOptions {
 	/**

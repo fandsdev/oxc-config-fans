@@ -14,9 +14,14 @@ import reactCompilerConfig from './configs/react-compiler.js'
 import reactConfig from './configs/react.js'
 import typescriptConfig from './configs/typescript.js'
 import unicornConfig from './configs/unicorn.js'
+import vitestOpinionatedConfig from './configs/vitest-opinionated.js'
 import vitestConfig from './configs/vitest.js'
 import vueA11yConfig from './configs/vue-a11y.js'
 import vueConfig from './configs/vue.js'
+
+function hasCompilerOption(value) {
+	return typeof value === 'object' && value !== null && 'compiler' in value
+}
 
 export function defineConfig(options = {}) {
 	const {
@@ -67,23 +72,15 @@ export function defineConfig(options = {}) {
 		extendsList.push(nextjsConfig)
 	}
 
-	const reactActive = react !== false
-	const nextjsActive = nextjs !== false
-	if (reactActive || nextjsActive) {
-		let compilerEnabled = true
-		if (reactActive && typeof react === 'object' && react.compiler === false) {
-			compilerEnabled = false
+	if (react !== false || nextjs !== false) {
+		// Native React Compiler rules are enabled by oxlint categories and can't be
+		// opted out of as a group anymore, so `compiler` is accepted but ignored.
+		if (hasCompilerOption(react) || hasCompilerOption(nextjs)) {
+			console.warn(
+				'[oxc-config-fans] The `compiler` option of `react` and `nextjs` is deprecated and has no effect: React Compiler rules are now native in oxlint and always enabled. Remove the option. To disable specific rules, override them via `extends`.',
+			)
 		}
-		if (
-			nextjsActive &&
-			typeof nextjs === 'object' &&
-			nextjs.compiler === false
-		) {
-			compilerEnabled = false
-		}
-		if (compilerEnabled) {
-			extendsList.push(reactCompilerConfig)
-		}
+		extendsList.push(reactCompilerConfig)
 	}
 
 	if (query !== false) {
@@ -104,6 +101,10 @@ export function defineConfig(options = {}) {
 
 	if (opinionated !== false) {
 		extendsList.push(opinionatedConfig)
+		// Kept separate so `opinionated` alone doesn't enable the vitest plugin.
+		if (vitest !== false) {
+			extendsList.push(vitestOpinionatedConfig)
+		}
 	}
 
 	for (const ext of extendsOption) {

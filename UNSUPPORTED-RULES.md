@@ -4,13 +4,12 @@ Rules from eslint-config-fans with no oxlint equivalent.
 
 ## Summary
 
-- **Unsupported:** 123 rules
-- **Nursery (in development):** 6 rules
+- **Unsupported:** 111 rules
+- **Nursery (in development):** 7 rules
 
 ## Unsupported
 
 - `consistent-this`
-- `id-denylist`
 - `n/no-deprecated-api`
 - `n/no-extraneous-require`
 - `n/no-missing-require`
@@ -25,7 +24,6 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `no-octal`
 - `no-octal-escape`
 - `no-restricted-syntax`
-- `no-unreachable-loop`
 - `strict`
 - `unicorn/better-regex`
 - `unicorn/expiring-todo-comments`
@@ -33,10 +31,8 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `unicorn/no-for-loop`
 - `unicorn/no-named-default`
 - `unicorn/no-unnecessary-polyfills`
-- `unicorn/prefer-export-from`
 - `unicorn/prefer-json-parse-buffer`
 - `unicorn/prefer-simple-condition-first`
-- `unicorn/prefer-single-call`
 - `unicorn/prefer-switch`
 - `unicorn/prevent-abbreviations`
 - `unicorn/template-indent`
@@ -53,7 +49,6 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `vue/multi-word-component-names`
 - `vue/multiline-html-element-content-newline`
 - `vue/mustache-interpolation-spacing`
-- `vue/no-async-in-computed-properties`
 - `vue/no-child-content`
 - `vue/no-deprecated-dollar-listeners-api`
 - `vue/no-deprecated-dollar-scopedslots-api`
@@ -69,7 +64,6 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `vue/no-deprecated-v-is`
 - `vue/no-deprecated-v-on-native-modifier`
 - `vue/no-deprecated-v-on-number-modifiers`
-- `vue/no-dupe-keys`
 - `vue/no-dupe-v-else-if`
 - `vue/no-duplicate-attributes`
 - `vue/no-lone-template`
@@ -77,9 +71,6 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `vue/no-mutating-props`
 - `vue/no-parsing-error`
 - `vue/no-ref-as-operand`
-- `vue/no-reserved-keys`
-- `vue/no-reserved-props`
-- `vue/no-side-effects-in-computed-properties`
 - `vue/no-spaces-around-equal-signs-in-attribute`
 - `vue/no-template-key`
 - `vue/no-template-shadow`
@@ -100,11 +91,8 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `vue/padding-line-between-blocks`
 - `vue/prefer-define-options`
 - `vue/prefer-use-template-ref`
-- `vue/prop-name-casing`
 - `vue/require-component-is`
-- `vue/require-default-prop`
 - `vue/require-explicit-emits`
-- `vue/require-prop-types`
 - `vue/require-toggle-inside-transition`
 - `vue/require-v-for-key`
 - `vue/require-valid-default-prop`
@@ -139,5 +127,6 @@ Rules from eslint-config-fans with no oxlint equivalent.
 - `import-x/export`
 - `no-restricted-exports`
 - `no-undef`
+- `no-unreachable-loop`
 - `promise/no-return-in-finally`
 - `unicorn/no-useless-iterator-to-array`
