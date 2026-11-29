@@ -79,6 +79,7 @@ export default defineConfig({
 		'unicorn/prefer-dom-node-remove': 'error',
 		'unicorn/prefer-dom-node-text-content': 'error',
 		'unicorn/prefer-event-target': 'error',
+		'unicorn/prefer-export-from': 'error',
 		'unicorn/prefer-includes': 'error',
 		'unicorn/prefer-keyboard-event-key': 'error',
 		'unicorn/prefer-logical-operator-over-ternary': 'error',
@@ -99,6 +100,7 @@ export default defineConfig({
 		'unicorn/prefer-regexp-test': 'error',
 		'unicorn/prefer-response-static-json': 'error',
 		'unicorn/prefer-set-has': 'error',
+		'unicorn/prefer-single-call': 'error',
 		'unicorn/prefer-spread': 'error',
 		'unicorn/prefer-string-raw': 'error',
 		'unicorn/prefer-string-replace-all': 'error',
@@ -128,5 +130,8 @@ export default defineConfig({
 		// Additional rules enabled by eslint-config-fans.
 		'unicorn/custom-error-definition': 'error',
 		'unicorn/prefer-import-meta-properties': 'error',
+
+		// Additional rules beyond eslint-config-fans.
+		'unicorn/explicit-timer-delay': 'error',
 	},
 })

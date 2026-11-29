@@ -8,6 +8,9 @@ export default defineConfig({
 			rules: {
 				'vue/no-multiple-slot-args': 'warn',
 				'vue/no-required-prop-with-default': 'warn',
+				'vue/prop-name-casing': 'warn',
+				'vue/require-prop-types': 'warn',
+				'vue/next-tick-style': 'error',
 				'vue/define-props-declaration': ['error', 'type-based'],
 				'vue/no-import-compiler-macros': 'error',
 				'typescript/prefer-function-type': 'off',

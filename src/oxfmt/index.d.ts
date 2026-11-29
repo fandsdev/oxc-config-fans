@@ -1,7 +1,7 @@
 import type { OxfmtConfig } from 'oxfmt'
 
 // Re-export OxfmtConfig to support composite
-export type { OxfmtConfig }
+export type { OxfmtConfig } from 'oxfmt'
 
 interface DefineConfigOptions {
 	/**
@@ -35,6 +35,14 @@ interface DefineConfigOptions {
 	 * @default true
 	 */
 	sortImports?: OxfmtConfig['sortImports']
+
+	/**
+	 * Format `.astro` files. Requires `@astrojs/compiler-rs`.
+	 *
+	 * @link https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#astro
+	 * @default false
+	 */
+	astro?: OxfmtConfig['astro']
 }
 
 /**

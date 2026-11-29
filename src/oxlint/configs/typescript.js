@@ -7,7 +7,7 @@ export default defineConfig({
 	},
 	overrides: [
 		{
-			files: ['**/*.ts', '**/*.vue'],
+			files: ['**/*.ts', '**/*.vue', '**/*.astro'],
 			plugins: ['typescript'],
 			rules: {
 				'init-declarations': 'off',

@@ -31,6 +31,7 @@ the OXC counterpart of [eslint-config-fans][eslint-config-fans].
     - [Ignores](#ignores)
     - [Sort Imports](#sort-imports)
     - [Sort Tailwind CSS Classes](#sort-tailwind-css-classes)
+    - [Astro](#astro)
     - [Overrides](#overrides)
 - [oxlint](#oxlint)
   - [Usage](#usage-1)
@@ -48,6 +49,7 @@ the OXC counterpart of [eslint-config-fans][eslint-config-fans].
     - [Vue](#vue)
     - [React](#react)
     - [Next.js](#nextjs)
+    - [Astro](#astro-1)
     - [Not Supported Frameworks](#not-supported-frameworks)
 - [Not Supported](#not-supported)
 - [Inspired By](#inspired-by)
@@ -90,6 +92,9 @@ interface DefineConfigOptions {
 
 	// Sort Tailwind CSS classes — true uses package defaults ({ functions: ['clsx'] })
 	sortTailwindcss?: boolean | SortTailwindcssConfig // default: false
+
+	// Format .astro files (requires @astrojs/compiler-rs)
+	astro?: boolean | AstroConfig // default: false
 }
 ```
 
@@ -145,6 +150,24 @@ export default defineConfig({
 	},
 })
 ```
+
+#### Astro
+
+[Astro][astro] formatting is disabled by default. It requires
+`@astrojs/compiler-rs`:
+
+```bash
+pnpm add -D @astrojs/compiler-rs
+```
+
+```typescript
+export default defineConfig({
+	astro: true,
+})
+```
+
+You can also pass [`prettier-plugin-astro` options][oxfmt-astro]
+such as `compressHTML` or `skipFrontmatter`.
 
 #### Overrides
 
@@ -202,10 +225,13 @@ interface DefineConfigOptions {
 	vue?: boolean | { a11y?: boolean } // default: false
 
 	// Enable React-specific lint rules
-	react?: boolean | { compiler?: boolean } // default: false
+	react?: boolean // default: false
 
 	// Enable Next.js-specific lint rules (also enables React rules)
-	nextjs?: boolean | { compiler?: boolean } // default: false
+	nextjs?: boolean // default: false
+
+	// Enable Astro globals in .astro files
+	astro?: boolean // default: false
 
 	// Enable TanStack Query lint rules
 	query?: boolean // default: false
@@ -268,8 +294,10 @@ export default defineConfig({
 })
 ```
 
-This enables type-aware linting (`typeAware` and `typeCheck`) for `.ts`
-and `.vue` files, including rules like `typescript/no-explicit-any`,
+This enables TypeScript rules for `.ts`, `.vue` and `.astro` files and
+type-aware linting (`typeAware` and `typeCheck`). Type-aware rules run only on
+`.ts` files: tsgolint doesn't type-check `.vue` and `.astro` script blocks.
+Enabled rules include `typescript/no-explicit-any`,
 `typescript/consistent-type-definitions`, and `typescript/no-misused-promises`.
 
 #### TypeScript Type-Aware Linting
@@ -328,7 +356,8 @@ export default defineConfig({
 #### Opinionated Mode
 
 Opinionated rules are disabled by default. When enabled, they add stricter
-conventions such as filename casing and `Array.forEach` restrictions:
+conventions such as filename casing and `Array.forEach` restrictions.
+Combined with `vitest`, they also require blank lines around test blocks:
 
 ```typescript
 export default defineConfig({
@@ -342,8 +371,8 @@ You can merge additional raw `OxlintConfig` objects into the final config
 using the `extends` option:
 
 ```typescript
-import { defineConfig } from 'oxc-config-fans/oxlint'
 import type { OxlintConfig } from 'oxlint'
+import { defineConfig } from 'oxc-config-fans/oxlint'
 
 const overrides: OxlintConfig = {
 	rules: {
@@ -386,12 +415,7 @@ export default defineConfig({
 
 #### React
 
-Enable React and React Compiler lint rules
-(`eslint-plugin-react-hooks` required):
-
-```bash
-pnpm add -D eslint-plugin-react-hooks
-```
+Enable React and React Compiler lint rules:
 
 ```typescript
 export default defineConfig({
@@ -399,23 +423,21 @@ export default defineConfig({
 })
 ```
 
-React Compiler rules are enabled by default when React is active.
-You can opt out:
+React Compiler rules are native in oxlint, so `eslint-plugin-react-hooks`
+is no longer required. The `compiler` option is deprecated and has no effect.
+To disable specific rules, override them via `extends`:
 
 ```typescript
 export default defineConfig({
-	react: { compiler: false },
+	react: true,
+	extends: [{ rules: { 'react/set-state-in-effect': 'off' } }],
 })
 ```
 
 #### Next.js
 
 Full compatibility with [Next.js][nextjs], automatically enabling React rules
-alongside Next.js-specific rules (`eslint-plugin-react-hooks` required):
-
-```bash
-pnpm add -D eslint-plugin-react-hooks
-```
+alongside Next.js-specific rules:
 
 ```typescript
 export default defineConfig({
@@ -423,19 +445,29 @@ export default defineConfig({
 })
 ```
 
-React Compiler rules are enabled by default when Next.js is active.
-You can opt out:
+#### Astro
+
+Enable [Astro][astro] support:
 
 ```typescript
 export default defineConfig({
-	nextjs: { compiler: false },
+	typescript: true,
+	astro: true,
 })
 ```
 
+oxlint lints only the frontmatter and `<script>` blocks of `.astro` files,
+not the template. This option adds the `Astro` and `Fragment` globals.
+In opinionated mode, components use PascalCase filenames and pages
+(`**/pages/**`) use kebab-case, since page filenames become URLs.
+
+> **Note:** [eslint-plugin-astro][eslint-plugin-astro] rules are not supported:
+> they require `astro-eslint-parser`, which oxlint can't use.
+
 #### Not Supported Frameworks
 
-[**Nuxt**][nuxt-eslint] and [**Astro**][astro] from [eslint-config-fans][eslint-config-fans]
-are not yet supported.
+[**Nuxt**][nuxt-eslint] from [eslint-config-fans][eslint-config-fans]
+is not yet supported.
 
 ## Not Supported
 
@@ -491,7 +523,9 @@ All versions follow [Semantic Versioning][semver].
 [oxfmt-sort-tailwind]: https://oxc.rs/docs/guide/usage/formatter/sorting.html#sort-tailwind-css-classes
 [oxlint-eslint-together]: https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html#running-oxlint-and-eslint-together
 [nuxt-eslint]: https://eslint.nuxt.com/
-[astro]: https://ota-meshi.github.io/eslint-plugin-astro/
+[astro]: https://astro.build/
+[eslint-plugin-astro]: https://ota-meshi.github.io/eslint-plugin-astro/
+[oxfmt-astro]: https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#astro
 [logux-oxc-config]: https://github.com/logux/oxc-configs/tree/main
 [logux-config]: https://github.com/logux/eslint-config
 [sxzz-config]: https://github.com/sxzz/eslint-config

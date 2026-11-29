@@ -14,6 +14,29 @@ export default defineConfig({
 			},
 		},
 		{
+			files: ['**/*.astro'],
+			rules: {
+				'unicorn/filename-case': [
+					'error',
+					{
+						case: 'pascalCase',
+					},
+				],
+			},
+		},
+		{
+			// Page filenames become URLs, so they follow URL casing.
+			files: ['**/pages/**/*.astro'],
+			rules: {
+				'unicorn/filename-case': [
+					'error',
+					{
+						case: 'kebabCase',
+					},
+				],
+			},
+		},
+		{
 			files: ['**/*.stories.{js,ts}'],
 			rules: {
 				'unicorn/filename-case': [
@@ -35,7 +58,7 @@ export default defineConfig({
 			},
 		},
 		{
-			files: ['**/*.ts', '**/*.vue'],
+			files: ['**/*.ts', '**/*.vue', '**/*.astro'],
 			plugins: ['typescript'],
 			rules: {
 				'typescript/consistent-type-definitions': 'off',

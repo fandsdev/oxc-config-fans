@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import migrate from '@oxlint/migrate'
+import { astro } from 'eslint-config-fans/configs/astro'
 import { deMorgan } from 'eslint-config-fans/configs/de-morgan'
 import { e18e } from 'eslint-config-fans/configs/e18e'
 import { imports } from 'eslint-config-fans/configs/imports'
@@ -82,6 +83,16 @@ const {
 	nursery,
 } = reporter.getSkippedRulesByCategory()
 unsupported.push(...notImplemented)
+
+// migrate maps eslint-plugin-astro to a JS plugin, but its rules need
+// astro-eslint-parser and silently no-op in oxlint.
+for (const config of astro({ typescript: true })) {
+	for (const rule of Object.keys(config.rules ?? {})) {
+		if (rule.startsWith('astro/')) {
+			unsupported.push(rule)
+		}
+	}
+}
 
 const sorted = (arr: string[]) => [...new Set(arr)].toSorted()
 
