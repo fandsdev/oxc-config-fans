@@ -37,12 +37,7 @@ interface DefineConfigOptions {
 	sortImports?: OxfmtConfig['sortImports']
 
 	/**
-	 * Format `.astro` files via the bundled `prettier-plugin-astro`.
-	 * Requires `@astrojs/compiler-rs` to be installed in your project.
-	 *
-	 * - `true` — enable with oxfmt defaults.
-	 * - object — `prettier-plugin-astro` options.
-	 * - `false` — disable.
+	 * Format `.astro` files. Requires `@astrojs/compiler-rs`.
 	 *
 	 * @link https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html#astro
 	 * @default false
