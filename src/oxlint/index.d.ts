@@ -66,6 +66,15 @@ export interface DefineConfigOptions {
 	nextjs?: boolean | DeprecatedReactOptions
 
 	/**
+	 * Enable Astro support: `Astro` and `Fragment` globals in `.astro` files.
+	 * oxlint lints only the frontmatter and `<script>` blocks.
+	 *
+	 * @link https://oxc.rs/docs/guide/usage/linter.html
+	 * @default false
+	 */
+	astro?: boolean
+
+	/**
 	 * Enable TanStack Query lint rules.
 	 *
 	 * @link https://tanstack.com/query/latest/docs/eslint/eslint-plugin-query

@@ -4,11 +4,19 @@ Rules from eslint-config-fans with no oxlint equivalent.
 
 ## Summary
 
-- **Unsupported:** 111 rules
+- **Unsupported:** 119 rules
 - **Nursery (in development):** 7 rules
 
 ## Unsupported
 
+- `astro/missing-client-only-directive-value`
+- `astro/no-conflict-set-directives`
+- `astro/no-deprecated-astro-canonicalurl`
+- `astro/no-deprecated-astro-fetchcontent`
+- `astro/no-deprecated-astro-resolve`
+- `astro/no-deprecated-getentrybyslug`
+- `astro/no-unused-define-vars-in-style`
+- `astro/valid-compile`
 - `consistent-this`
 - `n/no-deprecated-api`
 - `n/no-extraneous-require`

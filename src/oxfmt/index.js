@@ -33,6 +33,7 @@ export function defineConfig(options = {}, overrides = {}) {
 		ignorePatterns = [],
 		sortTailwindcss = false,
 		sortImports = true,
+		astro = false,
 	} = options
 
 	const sortTailwindcssConfig = resolveOptionalMergedConfig(
@@ -53,6 +54,7 @@ export function defineConfig(options = {}, overrides = {}) {
 		singleQuote: true,
 		sortTailwindcss: sortTailwindcssConfig,
 		sortImports: sortImportsConfig,
+		astro,
 		...overrides,
 	}
 
