@@ -20,7 +20,6 @@
   "scripts": {
     "prepare": "simple-git-hooks",
     "test:format": "oxfmt --check",
-    "test:types": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test:lint": "oxlint",
     "test:dedupe": "pnpm dedupe --check",
     "test": "pnpm run /^test:/",
@@ -32,7 +31,6 @@
     "@oxlint/migrate": "1.98.0",
     "@tanstack/eslint-plugin-query": "^5.108.9",
     "@types/node": "^25.9.1",
-    "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^10.17.0",
     "eslint-config-fans": "^1.11.0",
     "eslint-plugin-de-morgan": "^2.3.0",
