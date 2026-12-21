@@ -192,14 +192,7 @@ perfect for large codebases and CI environments.
 Install the packages:
 
 ```bash
-pnpm add -D oxc-config-fans oxlint @e18e/eslint-plugin eslint-plugin-de-morgan
-```
-
-For TypeScript projects, also install [`tsrs`][tsrs] to run
-[type-aware rules](#typescript):
-
-```bash
-pnpm add -D tsrs
+pnpm add -D oxc-config-fans oxlint tsrs @e18e/eslint-plugin eslint-plugin-de-morgan
 ```
 
 Create `oxlint.config.ts` in your project root:
@@ -289,30 +282,12 @@ See the [oxlint config reference][oxlint-config-ref] for all available categorie
 
 #### TypeScript
 
-Enable TypeScript-specific lint rules. Type-aware rules need a backend.
-We recommend [`tsrs`][tsrs], the Rust port of TypeScript 7:
+Enable TypeScript-specific lint rules. Type-aware rules run on
+[`tsrs`][tsrs] from the install command above. To use
+[`oxlint-tsgolint`][tsgolint] instead, install it in place of `tsrs`.
 
-```bash
-pnpm add -D tsrs
-```
-
-oxlint finds `tsrs` on its own and uses it in place of `oxlint-tsgolint`.
-It reports the same diagnostics as `oxlint-tsgolint`, but it runs about
-3 times faster and uses about half the memory.
-
-[`oxlint-tsgolint`][tsgolint] is still supported. Use it if `tsrs` has a
-problem with your project:
-
-```bash
-pnpm add -D oxlint-tsgolint
-```
-
-If both are installed, oxlint uses `tsrs`.
-
-Both backends bundle their own TypeScript 7.1 compiler, so type-aware rules
-and type checking follow TypeScript 7.1 regardless of the `typescript` version
-in your project. Your `tsconfig.json` must be valid for TypeScript 7: removed
-options such as `baseUrl` are reported as `tsconfig-error`.
+Both bundle their own TypeScript 7.1, so your `tsconfig.json` must be valid for
+TypeScript 7: removed options such as `baseUrl` are reported as `tsconfig-error`.
 
 ```typescript
 export default defineConfig({
