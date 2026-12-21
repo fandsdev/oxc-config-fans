@@ -192,7 +192,7 @@ perfect for large codebases and CI environments.
 Install the packages:
 
 ```bash
-pnpm add -D oxc-config-fans oxlint @e18e/eslint-plugin eslint-plugin-de-morgan
+pnpm add -D oxc-config-fans oxlint tsrs @e18e/eslint-plugin eslint-plugin-de-morgan
 ```
 
 Create `oxlint.config.ts` in your project root:
@@ -282,16 +282,12 @@ See the [oxlint config reference][oxlint-config-ref] for all available categorie
 
 #### TypeScript
 
-Enable TypeScript-specific lint rules. Requires `oxlint-tsgolint`:
+Enable TypeScript-specific lint rules. Type-aware rules run on
+[`tsrs`][tsrs] from the install command above. To use
+[`oxlint-tsgolint`][tsgolint] instead, install it in place of `tsrs`.
 
-```bash
-pnpm add -D oxlint-tsgolint
-```
-
-`oxlint-tsgolint` bundles its own TypeScript 7.1 compiler, so type-aware rules
-and type checking follow TypeScript 7.1 regardless of the `typescript` version
-in your project. Your `tsconfig.json` must be valid for TypeScript 7: removed
-options such as `baseUrl` are reported as `tsconfig-error`.
+Both bundle their own TypeScript 7.1, so your `tsconfig.json` must be valid for
+TypeScript 7: removed options such as `baseUrl` are reported as `tsconfig-error`.
 
 ```typescript
 export default defineConfig({
@@ -301,7 +297,7 @@ export default defineConfig({
 
 This enables TypeScript rules for `.ts`, `.vue` and `.astro` files and
 type-aware linting (`typeAware` and `typeCheck`). Type-aware rules run only on
-`.ts` files: tsgolint doesn't type-check `.vue` and `.astro` script blocks.
+`.ts` files: neither backend type-checks `.vue` and `.astro` script blocks.
 Enabled rules include `typescript/no-explicit-any`,
 `typescript/consistent-type-definitions`, and `typescript/no-misused-promises`.
 
@@ -506,6 +502,8 @@ All versions follow [Semantic Versioning][semver].
 
 [fans]: https://fans.dev/
 [oxlint]: https://oxc.rs/docs/guide/usage/linter.html
+[tsrs]: https://github.com/oxc-project/tsrs
+[tsgolint]: https://github.com/oxc-project/tsgolint
 [oxfmt]: https://oxc.rs/docs/guide/usage/formatter.html
 [voidzero]: https://voidzero.dev/
 [oxlint-js]: https://oxc.rs/docs/guide/usage/linter/plugins.html#eslint
