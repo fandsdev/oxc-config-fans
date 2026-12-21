@@ -288,6 +288,11 @@ Enable TypeScript-specific lint rules. Requires `oxlint-tsgolint`:
 pnpm add -D oxlint-tsgolint
 ```
 
+`oxlint-tsgolint` bundles its own TypeScript 7.1 compiler, so type-aware rules
+and type checking follow TypeScript 7.1 regardless of the `typescript` version
+in your project. Your `tsconfig.json` must be valid for TypeScript 7: removed
+options such as `baseUrl` are reported as `tsconfig-error`.
+
 ```typescript
 export default defineConfig({
 	typescript: true,

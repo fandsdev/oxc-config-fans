@@ -20,7 +20,7 @@
   "scripts": {
     "prepare": "simple-git-hooks",
     "test:format": "oxfmt --check",
-    "test:types": "tsc --noEmit",
+    "test:types": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test:lint": "oxlint",
     "test:dedupe": "pnpm dedupe --check",
     "test": "pnpm run /^test:/",
@@ -29,18 +29,19 @@
   },
   "devDependencies": {
     "@e18e/eslint-plugin": "^0.8.1",
-    "@oxlint/migrate": "1.95.0",
-    "@tanstack/eslint-plugin-query": "^5.108.4",
+    "@oxlint/migrate": "1.98.0",
+    "@tanstack/eslint-plugin-query": "^5.108.9",
     "@types/node": "^25.9.1",
-    "eslint": "^10.15.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
     "eslint-config-fans": "^1.11.0",
     "eslint-plugin-de-morgan": "^2.3.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "nano-staged": "^1.0.2",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^6.0.3"
   },
@@ -50,9 +51,9 @@
     "eslint-plugin-de-morgan": ">=2.3.0",
     "eslint-plugin-perfectionist": ">=5.14.0",
     "eslint-plugin-vuejs-accessibility": ">=2.6.3",
-    "oxfmt": ">=0.80.0",
-    "oxlint": ">=1.95.0",
-    "oxlint-tsgolint": ">=7.0.2009"
+    "oxfmt": ">=0.83.0",
+    "oxlint": ">=1.98.0",
+    "oxlint-tsgolint": ">=7.1.2000"
   },
   "peerDependenciesMeta": {
     "@tanstack/eslint-plugin-query": {
