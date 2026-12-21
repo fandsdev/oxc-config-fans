@@ -195,6 +195,13 @@ Install the packages:
 pnpm add -D oxc-config-fans oxlint @e18e/eslint-plugin eslint-plugin-de-morgan
 ```
 
+For TypeScript projects, also install [`tsrs`][tsrs] to run
+[type-aware rules](#typescript):
+
+```bash
+pnpm add -D tsrs
+```
+
 Create `oxlint.config.ts` in your project root:
 
 ```typescript
@@ -282,13 +289,27 @@ See the [oxlint config reference][oxlint-config-ref] for all available categorie
 
 #### TypeScript
 
-Enable TypeScript-specific lint rules. Requires `oxlint-tsgolint`:
+Enable TypeScript-specific lint rules. Type-aware rules need a backend.
+We recommend [`tsrs`][tsrs], the Rust port of TypeScript 7:
+
+```bash
+pnpm add -D tsrs
+```
+
+oxlint finds `tsrs` on its own and uses it in place of `oxlint-tsgolint`.
+It reports the same diagnostics as `oxlint-tsgolint`, but it runs about
+3 times faster and uses about half the memory.
+
+[`oxlint-tsgolint`][tsgolint] is still supported. Use it if `tsrs` has a
+problem with your project:
 
 ```bash
 pnpm add -D oxlint-tsgolint
 ```
 
-`oxlint-tsgolint` bundles its own TypeScript 7.1 compiler, so type-aware rules
+If both are installed, oxlint uses `tsrs`.
+
+Both backends bundle their own TypeScript 7.1 compiler, so type-aware rules
 and type checking follow TypeScript 7.1 regardless of the `typescript` version
 in your project. Your `tsconfig.json` must be valid for TypeScript 7: removed
 options such as `baseUrl` are reported as `tsconfig-error`.
@@ -301,7 +322,7 @@ export default defineConfig({
 
 This enables TypeScript rules for `.ts`, `.vue` and `.astro` files and
 type-aware linting (`typeAware` and `typeCheck`). Type-aware rules run only on
-`.ts` files: tsgolint doesn't type-check `.vue` and `.astro` script blocks.
+`.ts` files: neither backend type-checks `.vue` and `.astro` script blocks.
 Enabled rules include `typescript/no-explicit-any`,
 `typescript/consistent-type-definitions`, and `typescript/no-misused-promises`.
 
@@ -506,6 +527,8 @@ All versions follow [Semantic Versioning][semver].
 
 [fans]: https://fans.dev/
 [oxlint]: https://oxc.rs/docs/guide/usage/linter.html
+[tsrs]: https://github.com/oxc-project/tsrs
+[tsgolint]: https://github.com/oxc-project/tsgolint
 [oxfmt]: https://oxc.rs/docs/guide/usage/formatter.html
 [voidzero]: https://voidzero.dev/
 [oxlint-js]: https://oxc.rs/docs/guide/usage/linter/plugins.html#eslint
