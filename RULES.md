@@ -11,26 +11,28 @@ it on. Generated from `src/oxlint/configs` by `pnpm build`.
 - A rule that differs between files shows its strictest status: `error` in
   `.ts` files and `off` in tests shows `error`.
 - Plugins this config never enables are left out: `jest`, `jsdoc`, `jsx-a11y`.
+- In the summary, **Not enabled** counts the rules marked —. For JS plugins it
+  is `?`: oxlint can't list all their rules, only the ones this config sets.
 
-| Plugin                                      | On  | Off | Not on |
-| ------------------------------------------- | --- | --- | ------ |
-| [eslint](#eslint)                           | 137 | 4   | 46     |
-| [import](#import)                           | 13  | 1   | 19     |
-| [nextjs](#nextjs)                           | 21  | 0   | 0      |
-| [node](#node)                               | 5   | 0   | 6      |
-| [oxc](#oxc)                                 | 18  | 0   | 9      |
-| [promise](#promise)                         | 10  | 1   | 5      |
-| [react](#react)                             | 47  | 1   | 37     |
-| [react-perf](#react-perf)                   | 0   | 0   | 4      |
-| [typescript](#typescript)                   | 54  | 7   | 52     |
-| [unicorn](#unicorn)                         | 122 | 10  | 6      |
-| [vitest](#vitest)                           | 19  | 0   | 60     |
-| [vue](#vue)                                 | 39  | 0   | 7      |
-| [@tanstack/query](#tanstackquery)           | 7   | 0   | ?      |
-| [de-morgan](#de-morgan)                     | 2   | 0   | ?      |
-| [e18e](#e18e)                               | 20  | 0   | ?      |
-| [perfectionist](#perfectionist)             | 3   | 0   | ?      |
-| [vuejs-accessibility](#vuejs-accessibility) | 20  | 0   | ?      |
+| Plugin                                      | Enabled | Off | Not enabled |
+| ------------------------------------------- | ------- | --- | ----------- |
+| [eslint](#eslint)                           | 137     | 4   | 46          |
+| [import](#import)                           | 13      | 1   | 19          |
+| [nextjs](#nextjs)                           | 21      | 0   | 0           |
+| [node](#node)                               | 5       | 0   | 6           |
+| [oxc](#oxc)                                 | 18      | 0   | 9           |
+| [promise](#promise)                         | 10      | 1   | 5           |
+| [react](#react)                             | 47      | 1   | 37          |
+| [react-perf](#react-perf)                   | 0       | 0   | 4           |
+| [typescript](#typescript)                   | 54      | 7   | 52          |
+| [unicorn](#unicorn)                         | 122     | 10  | 6           |
+| [vitest](#vitest)                           | 19      | 0   | 60          |
+| [vue](#vue)                                 | 39      | 0   | 7           |
+| [@tanstack/query](#tanstackquery)           | 7       | 0   | ?           |
+| [de-morgan](#de-morgan)                     | 2       | 0   | ?           |
+| [e18e](#e18e)                               | 20      | 0   | ?           |
+| [perfectionist](#perfectionist)             | 3       | 0   | ?           |
+| [vuejs-accessibility](#vuejs-accessibility) | 20      | 0   | ?           |
 
 ## eslint
 

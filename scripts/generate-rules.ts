@@ -304,8 +304,10 @@ it on. Generated from \`src/oxlint/configs\` by \`pnpm build\`.
 - A rule that differs between files shows its strictest status: \`error\` in
   \`.ts\` files and \`off\` in tests shows \`error\`.
 - Plugins this config never enables are left out: ${skipped}.
+- In the summary, **Not enabled** counts the rules marked —. For JS plugins it
+  is \`?\`: oxlint can't list all their rules, only the ones this config sets.
 
-| Plugin | On | Off | Not on |
+| Plugin | Enabled | Off | Not enabled |
 | --- | --- | --- | --- |
 ${summary.join('\n')}
 
