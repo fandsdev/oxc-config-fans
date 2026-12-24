@@ -42,7 +42,7 @@ const bin = path.join(root, 'node_modules', '.bin')
 
 const allOptions = {
 	typescript: true,
-	vue: { a11y: true },
+	vue: true,
 	react: true,
 	nextjs: true,
 	astro: true,
@@ -57,7 +57,6 @@ const allOptions = {
 const singleOptions: [string, Record<string, unknown>][] = [
 	['typescript', { typescript: true }],
 	['vue', { vue: true }],
-	['vue.a11y', { vue: { a11y: true } }],
 	['react', { react: true }],
 	['nextjs', { nextjs: true }],
 	['astro', { astro: true }],

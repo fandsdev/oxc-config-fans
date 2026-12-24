@@ -4,8 +4,5 @@ minimumReleaseAgeStrict: true
 allowBuilds:
   simple-git-hooks: true
 
-minimumReleaseAgeExclude:
-  - vue-eslint-parser@10.4.1
-
 onlyBuiltDependencies:
   - simple-git-hooks

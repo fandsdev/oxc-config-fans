@@ -42,12 +42,12 @@ export interface DefineConfigOptions {
 	typescript?: boolean
 
 	/**
-	 * Enable Vue-specific lint rules. Pass `{ a11y: true }` to also enable accessibility rules.
+	 * Enable Vue-specific lint rules.
 	 *
 	 * @link https://oxc.rs/docs/guide/usage/linter/plugins#vue
 	 * @default false
 	 */
-	vue?: boolean | { a11y?: boolean }
+	vue?: boolean
 
 	/**
 	 * Enable React-specific lint rules, including React Compiler rules.

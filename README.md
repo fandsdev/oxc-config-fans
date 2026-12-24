@@ -16,8 +16,7 @@ Opinionated and flexible [oxlint][oxlint] and [oxfmt][oxfmt] configs with
 
 **oxlint optional plugins:** [`typescript`][typescript], [`vue`][vue],
 [`react`][react], [`nextjs`][nextjs], [`vitest`][vitest],
-[`perfectionist`][perfectionist], [`vuejs-accessibility`][vue-a11y],
-[`@tanstack/query`][eslint-plugin-query]
+[`perfectionist`][perfectionist], [`@tanstack/query`][eslint-plugin-query]
 
 [**View all rules**][rules]
 
@@ -217,7 +216,7 @@ interface DefineConfigOptions {
 	typescript?: boolean // default: false
 
 	// Enable Vue-specific lint rules
-	vue?: boolean | { a11y?: boolean } // default: false
+	vue?: boolean // default: false
 
 	// Enable React-specific lint rules
 	react?: boolean // default: false
@@ -385,26 +384,12 @@ export default defineConfig({
 
 #### Vue
 
-Full support for [Vue][vue] projects with [vue-accessibility][vue-a11y]
-and TypeScript integration:
+Full support for [Vue][vue] projects with TypeScript integration:
 
 ```typescript
 export default defineConfig({
 	typescript: true,
 	vue: true,
-})
-```
-
-With [vuejs-accessibility][vue-a11y] rules
-(`eslint-plugin-vuejs-accessibility` required):
-
-```bash
-pnpm add -D eslint-plugin-vuejs-accessibility
-```
-
-```typescript
-export default defineConfig({
-	vue: { a11y: true },
 })
 ```
 
@@ -509,7 +494,6 @@ All versions follow [Semantic Versioning][semver].
 [nextjs]: https://oxc.rs/docs/guide/usage/linter/plugins.html#nextjs
 [vitest]: https://oxc.rs/docs/guide/usage/linter/plugins.html#vitest
 [perfectionist]: https://perfectionist.dev/
-[vue-a11y]: https://vue-a11y.github.io/eslint-plugin-vuejs-accessibility/
 [eslint-plugin-query]: https://tanstack.com/query/latest/docs/eslint/eslint-plugin-query
 [oxlint-config-ref]: https://oxc.rs/docs/guide/usage/linter/config-file-reference.html
 [oxfmt-config-ref]: https://oxc.rs/docs/guide/usage/formatter/quickstart.html#create-a-config-file
