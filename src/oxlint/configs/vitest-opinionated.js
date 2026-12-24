@@ -4,9 +4,9 @@ export default defineConfig({
 	overrides: [
 		{
 			files: [
-				'**/__tests__/**/*.{js,ts}',
-				'**/*.spec.{js,ts}',
-				'**/*.test.{js,ts}',
+				'**/__tests__/**/*.{js,jsx,ts,tsx}',
+				'**/*.spec.{js,jsx,ts,tsx}',
+				'**/*.test.{js,jsx,ts,tsx}',
 			],
 			plugins: ['vitest'],
 			rules: {
