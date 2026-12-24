@@ -14,11 +14,12 @@ export default defineConfig({
 				'vue/define-props-declaration': ['error', 'type-based'],
 				'vue/no-import-compiler-macros': 'error',
 				'typescript/prefer-function-type': 'off',
+
+				// Must stay in the override: the `vue` plugin is enabled only here, and
+				// its categories would turn these rules back on.
+				'vue/no-this-in-before-route-enter': 'off',
+				'vue/require-default-export': 'off',
 			},
 		},
 	],
-	rules: {
-		'vue/no-this-in-before-route-enter': 'off',
-		'vue/require-default-export': 'off',
-	},
 })

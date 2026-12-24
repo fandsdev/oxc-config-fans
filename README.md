@@ -474,6 +474,10 @@ via `.d.ts` files — no compilation step required.
 pnpm add -D github:fandsdev/oxc-config-fans
 ```
 
+`pnpm test:unit` runs oxlint with every option enabled on the files from
+`test/files`. A comment such as `// error: no-console` marks a line that must
+break this rule, all other lines must have no errors.
+
 All versions follow [Semantic Versioning][semver].
 
 [fans]: https://fans.dev/
