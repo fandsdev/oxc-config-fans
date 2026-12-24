@@ -6,10 +6,12 @@ export default defineConfig({
 		// Disabled, unicorn/no-nested-ternary covers it.
 		'no-nested-ternary': 'off',
 
-		// Disabled to match eslint-config-fans.
+		// Disabled, the `opinionated` option sets a case per file type.
+		'unicorn/filename-case': 'off',
+
+		// unicorn/recommended rules disabled as too strict for everyday code.
 		'unicorn/consistent-function-scoping': 'off',
 		'unicorn/explicit-length-check': 'off',
-		'unicorn/filename-case': 'off',
 		'unicorn/no-abusive-eslint-disable': 'off',
 		'unicorn/no-array-callback-reference': 'off',
 		'unicorn/no-array-for-each': 'off',
@@ -79,6 +81,7 @@ export default defineConfig({
 		'unicorn/prefer-dom-node-remove': 'error',
 		'unicorn/prefer-dom-node-text-content': 'error',
 		'unicorn/prefer-event-target': 'error',
+		'unicorn/prefer-export-from': 'error',
 		'unicorn/prefer-includes': 'error',
 		'unicorn/prefer-keyboard-event-key': 'error',
 		'unicorn/prefer-logical-operator-over-ternary': 'error',
@@ -99,6 +102,7 @@ export default defineConfig({
 		'unicorn/prefer-regexp-test': 'error',
 		'unicorn/prefer-response-static-json': 'error',
 		'unicorn/prefer-set-has': 'error',
+		'unicorn/prefer-single-call': 'error',
 		'unicorn/prefer-spread': 'error',
 		'unicorn/prefer-string-raw': 'error',
 		'unicorn/prefer-string-replace-all': 'error',
@@ -125,8 +129,9 @@ export default defineConfig({
 		// Nursery rules enabled to match unicorn/recommended.
 		'unicorn/no-useless-iterator-to-array': 'error',
 
-		// Additional rules enabled by eslint-config-fans.
+		// Additional rules beyond unicorn/recommended.
 		'unicorn/custom-error-definition': 'error',
+		'unicorn/explicit-timer-delay': 'error',
 		'unicorn/prefer-import-meta-properties': 'error',
 	},
 })

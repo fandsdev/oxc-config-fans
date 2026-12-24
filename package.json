@@ -20,41 +20,34 @@
   "scripts": {
     "prepare": "simple-git-hooks",
     "test:format": "oxfmt --check",
-    "test:types": "tsc --noEmit",
     "test:lint": "oxlint",
+    "test:rules": "node --experimental-strip-types scripts/generate-rules.ts --check",
     "test:dedupe": "pnpm dedupe --check",
     "test": "pnpm run /^test:/",
-    "build": "node --experimental-strip-types scripts/oxgen.ts",
-    "check:react-compiler": "node --experimental-strip-types scripts/check-react-compiler-rules.ts",
+    "build": "node --experimental-strip-types scripts/generate-rules.ts",
     "format": "oxfmt"
   },
   "devDependencies": {
-    "@e18e/eslint-plugin": "^0.5.0",
-    "@oxlint/migrate": "1.68.0",
-    "@tanstack/eslint-plugin-query": "^5.100.14",
+    "@e18e/eslint-plugin": "^0.8.1",
+    "@tanstack/eslint-plugin-query": "^5.108.9",
     "@types/node": "^25.9.1",
-    "eslint": "^10.4.1",
-    "eslint-config-fans": "^1.11.0",
-    "eslint-plugin-de-morgan": "^2.1.2",
-    "eslint-plugin-perfectionist": "^5.9.0",
-    "eslint-plugin-vuejs-accessibility": "^2.5.0",
+    "eslint-plugin-de-morgan": "^2.3.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
     "nano-staged": "^1.0.2",
-    "oxfmt": "^0.53.0",
-    "oxlint": "^1.68.0",
-    "oxlint-tsgolint": "^0.23.0",
-    "simple-git-hooks": "^2.13.1",
-    "typescript": "^6.0.3"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "simple-git-hooks": "^2.14.0",
+    "tsrs": "^7.1.0"
   },
   "peerDependencies": {
-    "@e18e/eslint-plugin": ">=0.4.1",
-    "@tanstack/eslint-plugin-query": ">=5.100.6",
-    "eslint-plugin-de-morgan": ">=2.1.1",
-    "eslint-plugin-perfectionist": ">=5.9.0",
-    "eslint-plugin-react-hooks": ">=7.1.1",
-    "eslint-plugin-vuejs-accessibility": ">=2.5.0",
-    "oxfmt": ">=0.47.0",
-    "oxlint": ">=1.61.0",
-    "oxlint-tsgolint": ">=0.21.1"
+    "@e18e/eslint-plugin": ">=0.8.1",
+    "@tanstack/eslint-plugin-query": ">=5.108.4",
+    "eslint-plugin-de-morgan": ">=2.3.0",
+    "eslint-plugin-perfectionist": ">=5.14.0",
+    "oxfmt": ">=0.83.0",
+    "oxlint": ">=1.98.0",
+    "oxlint-tsgolint": ">=7.1.2000",
+    "tsrs": ">=7.1.0"
   },
   "peerDependenciesMeta": {
     "@tanstack/eslint-plugin-query": {
@@ -63,10 +56,10 @@
     "eslint-plugin-perfectionist": {
       "optional": true
     },
-    "eslint-plugin-react-hooks": {
+    "oxlint-tsgolint": {
       "optional": true
     },
-    "eslint-plugin-vuejs-accessibility": {
+    "tsrs": {
       "optional": true
     }
   },

@@ -1,5 +1,13 @@
 import type { OxlintConfig } from 'oxlint'
 
+export interface DeprecatedReactOptions {
+	/**
+	 * @deprecated Has no effect. React Compiler rules are native in oxlint and
+	 * always enabled. Override specific rules via `extends` instead.
+	 */
+	compiler?: boolean
+}
+
 export interface DefineConfigOptions {
 	/**
 	 * Glob patterns for files and directories to ignore.
@@ -34,30 +42,37 @@ export interface DefineConfigOptions {
 	typescript?: boolean
 
 	/**
-	 * Enable Vue-specific lint rules. Pass `{ a11y: true }` to also enable accessibility rules.
+	 * Enable Vue-specific lint rules.
 	 *
 	 * @link https://oxc.rs/docs/guide/usage/linter/plugins#vue
 	 * @default false
 	 */
-	vue?: boolean | { a11y?: boolean }
+	vue?: boolean
 
 	/**
-	 * Enable React-specific lint rules.
-	 * React Compiler rules (enabled by default when react is active).
+	 * Enable React-specific lint rules, including React Compiler rules.
 	 *
 	 * @link https://oxc.rs/docs/guide/usage/linter/plugins#react
 	 * @default false
 	 */
-	react?: boolean | { compiler?: boolean }
+	react?: boolean | DeprecatedReactOptions
 
 	/**
-	 * Enable Next.js-specific lint rules.
-	 * React Compiler rules (enabled by default when nextjs is active).
+	 * Enable Next.js-specific lint rules (also enables React rules).
 	 *
 	 * @link https://oxc.rs/docs/guide/usage/linter/plugins#nextjs
 	 * @default false
 	 */
-	nextjs?: boolean | { compiler?: boolean }
+	nextjs?: boolean | DeprecatedReactOptions
+
+	/**
+	 * Enable Astro support: `Astro` and `Fragment` globals in `.astro` files.
+	 * oxlint lints only the frontmatter and `<script>` blocks.
+	 *
+	 * @link https://oxc.rs/docs/guide/usage/linter.html
+	 * @default false
+	 */
+	astro?: boolean
 
 	/**
 	 * Enable TanStack Query lint rules.

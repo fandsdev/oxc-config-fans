@@ -14,6 +14,7 @@ export default defineConfig({
 		'func-name-matching': 'error',
 		'grouped-accessor-pairs': 'error',
 		'guard-for-in': 'error',
+		'id-denylist': 'error',
 		'init-declarations': 'error',
 		'max-classes-per-file': 'error',
 		'max-depth': 'error',
