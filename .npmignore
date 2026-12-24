@@ -2,4 +2,3 @@ tsconfig.json
 RULES.md
 scripts/
 test/
-vitest.config.ts

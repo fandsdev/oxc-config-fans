@@ -23,7 +23,7 @@
     "test:lint": "oxlint",
     "test:rules": "node --experimental-strip-types scripts/generate-rules.ts --check",
     "test:dedupe": "pnpm dedupe --check",
-    "test:unit": "vitest run",
+    "test:unit": "vitest run --dir test",
     "test": "pnpm run /^test:/",
     "build": "node --experimental-strip-types scripts/generate-rules.ts",
     "format": "oxfmt"
@@ -70,7 +70,7 @@
   },
   "nano-staged": {
     "*.{js,ts,json,md,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern",
-    "*.{js,ts}": "oxlint --no-error-on-unmatched-pattern"
+    "*.{js,ts}": "oxlint"
   },
   "engines": {
     "node": ">=22.0.0"
