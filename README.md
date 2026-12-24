@@ -1,8 +1,7 @@
 # OXC Config Fans
 
 Opinionated and flexible [oxlint][oxlint] and [oxfmt][oxfmt] configs with
-[TypeScript][typescript], [Vue][vue], [React][react], [Next.js][nextjs] support —
-the OXC counterpart of [eslint-config-fans][eslint-config-fans].
+[TypeScript][typescript], [Vue][vue], [React][react], [Next.js][nextjs] support.
 
 - **Modern**: Rust-powered toolchain with pregenerated TypeScript definitions
 - **Strict**: Opinionated and rigorous linting rules for better code quality
@@ -20,7 +19,7 @@ the OXC counterpart of [eslint-config-fans][eslint-config-fans].
 [`perfectionist`][perfectionist], [`vuejs-accessibility`][vue-a11y],
 [`@tanstack/query`][eslint-plugin-query]
 
-[**View unsupported rules**][unsupported-rules]
+[**View all rules**][rules]
 
 ## Table of Contents
 
@@ -51,7 +50,7 @@ the OXC counterpart of [eslint-config-fans][eslint-config-fans].
     - [Next.js](#nextjs)
     - [Astro](#astro-1)
     - [Not Supported Frameworks](#not-supported-frameworks)
-- [Not Supported](#not-supported)
+- [Rules](#rules)
 - [Inspired By](#inspired-by)
 - [Contributing](#contributing)
 
@@ -182,10 +181,6 @@ export default defineConfig({ sortImports: true }, { printWidth: 100 })
 [oxlint][oxlint] is a Rust-based linter by [void(0)][voidzero] — 50–100x
 faster than ESLint, designed for performance-critical workflows, making it
 perfect for large codebases and CI environments.
-
-> **Note:** oxlint doesn't support all ESLint rules yet.
-> Check the [generated list of unsupported rules][unsupported-rules] to see
-> which rules from [eslint-config-fans][eslint-config-fans] are not available.
 
 ### Usage
 
@@ -332,8 +327,7 @@ export default defineConfig({
 })
 ```
 
-> **Note:** Unlike [eslint-config-fans][eslint-config-fans], fine-grained control
-> over individual rule sets (`modernization`, `moduleReplacements`, `performanceImprovements`)
+> **Note:** Fine-grained control over individual rule sets (`modernization`, `moduleReplacements`, `performanceImprovements`)
 > is not yet supported.
 
 #### Named Import and Export Sorting
@@ -467,22 +461,19 @@ In opinionated mode, components use PascalCase filenames and pages
 
 #### Not Supported Frameworks
 
-[**Nuxt**][nuxt-eslint] from [eslint-config-fans][eslint-config-fans]
-is not yet supported.
+[**Nuxt**][nuxt-eslint] is not yet supported.
 
-## Not Supported
+## Rules
 
-oxlint doesn't support all ESLint rules from [eslint-config-fans][eslint-config-fans].
-See the [full list of unsupported rules][unsupported-rules].
-
-> We recommend running oxlint alongside [eslint-config-fans][eslint-config-fans] —
-> oxlint for fast feedback during development, ESLint for comprehensive checks in CI.
-> See the [official guide on running both together][oxlint-eslint-together].
+[RULES.md][rules] lists every native oxlint rule of the plugins this config
+uses: enabled, turned off, and not configured yet. `pnpm build` regenerates it,
+and CI fails when it is out of date, so new oxlint rules show up for review.
 
 ## Inspired By
 
 This configuration is inspired by and builds upon the excellent work of:
 
+- [eslint-config-fans][eslint-config-fans], the ESLint config this package started from
 - [@logux/oxc-configs][logux-oxc-config]
 - [@logux/eslint-config][logux-config]
 - [@sxzz/eslint-config][sxzz-config]
@@ -524,7 +515,6 @@ All versions follow [Semantic Versioning][semver].
 [oxfmt-config-ref]: https://oxc.rs/docs/guide/usage/formatter/quickstart.html#create-a-config-file
 [oxfmt-sort-imports]: https://oxc.rs/docs/guide/usage/formatter/sorting.html#sort-imports
 [oxfmt-sort-tailwind]: https://oxc.rs/docs/guide/usage/formatter/sorting.html#sort-tailwind-css-classes
-[oxlint-eslint-together]: https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html#running-oxlint-and-eslint-together
 [nuxt-eslint]: https://eslint.nuxt.com/
 [astro]: https://astro.build/
 [eslint-plugin-astro]: https://ota-meshi.github.io/eslint-plugin-astro/
@@ -534,5 +524,5 @@ All versions follow [Semantic Versioning][semver].
 [sxzz-config]: https://github.com/sxzz/eslint-config
 [antfu-config]: https://github.com/antfu/eslint-config
 [eslint-config-fans]: https://github.com/fandsdev/eslint-config-fans
-[unsupported-rules]: ./UNSUPPORTED-RULES.md
+[rules]: ./RULES.md
 [semver]: https://semver.org/
