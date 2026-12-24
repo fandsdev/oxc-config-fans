@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"module": "esnext",
+		"target": "ES2024",
+		"lib": ["ES2024", "DOM"],
+		"jsx": "preserve",
+		"strict": true,
+		"noEmit": true,
+		"allowJs": true,
+		"allowImportingTsExtensions": true,
+		"skipLibCheck": true,
+		"moduleResolution": "bundler"
+	}
+}

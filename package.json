@@ -23,6 +23,7 @@
     "test:lint": "oxlint",
     "test:rules": "node --experimental-strip-types scripts/generate-rules.ts --check",
     "test:dedupe": "pnpm dedupe --check",
+    "test:unit": "vitest run",
     "test": "pnpm run /^test:/",
     "build": "node --experimental-strip-types scripts/generate-rules.ts",
     "format": "oxfmt"
@@ -38,7 +39,8 @@
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "simple-git-hooks": "^2.14.0",
-    "tsrs": "^7.1.0"
+    "tsrs": "^7.1.0",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@e18e/eslint-plugin": ">=0.8.1",

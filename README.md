@@ -489,6 +489,10 @@ via `.d.ts` files — no compilation step required.
 pnpm add -D github:fandsdev/oxc-config-fans
 ```
 
+`pnpm test:unit` runs oxlint with this config on the files from `test/fixtures`
+and compares the reported rules with snapshots. After a rule or fixture change,
+review the difference and update them with `pnpm test:unit -u`.
+
 All versions follow [Semantic Versioning][semver].
 
 [fans]: https://fans.dev/

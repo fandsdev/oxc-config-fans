@@ -1,0 +1,30 @@
+---
+interface Named {
+	(name: string): string
+}
+
+type User = {
+	greet: Named
+	tags: Array<string>
+	value: any
+}
+
+function open(user: User): void {
+	// @ts-ignore
+	user.tags.length > 1
+	fetch('/user')
+	user.tags.filter(async tag => tag)
+}
+
+const total: number = 'text'
+---
+
+<button onclick={open}>{total}</button>
+
+<script>
+	type Click = {
+		targets: Array<string>
+	}
+	const click: Click = { targets: [] }
+	document.title = click.targets.join(" ")
+</script>
