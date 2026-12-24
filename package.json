@@ -34,7 +34,6 @@
     "@types/node": "^25.9.1",
     "eslint-plugin-de-morgan": "^2.3.0",
     "eslint-plugin-perfectionist": "^5.14.0",
-    "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "nano-staged": "^1.0.2",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
@@ -47,7 +46,6 @@
     "@tanstack/eslint-plugin-query": ">=5.108.4",
     "eslint-plugin-de-morgan": ">=2.3.0",
     "eslint-plugin-perfectionist": ">=5.14.0",
-    "eslint-plugin-vuejs-accessibility": ">=2.6.3",
     "oxfmt": ">=0.83.0",
     "oxlint": ">=1.98.0",
     "oxlint-tsgolint": ">=7.1.2000",
@@ -58,9 +56,6 @@
       "optional": true
     },
     "eslint-plugin-perfectionist": {
-      "optional": true
-    },
-    "eslint-plugin-vuejs-accessibility": {
       "optional": true
     },
     "oxlint-tsgolint": {

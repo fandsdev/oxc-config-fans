@@ -17,7 +17,6 @@ import typescriptConfig from './configs/typescript.js'
 import unicornConfig from './configs/unicorn.js'
 import vitestOpinionatedConfig from './configs/vitest-opinionated.js'
 import vitestConfig from './configs/vitest.js'
-import vueA11yConfig from './configs/vue-a11y.js'
 import vueConfig from './configs/vue.js'
 
 function hasCompilerOption(value) {
@@ -58,9 +57,6 @@ export function defineConfig(options = {}) {
 
 	if (vue !== false) {
 		extendsList.push(vueConfig)
-		if (typeof vue === 'object' && vue.a11y) {
-			extendsList.push(vueA11yConfig)
-		}
 	}
 
 	if (react !== false) {
