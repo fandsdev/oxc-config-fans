@@ -16,25 +16,24 @@ Plugins this config never enables are left out: `jest`, `jsdoc`, `jsx-a11y`. Rul
 plugins are listed only when this config sets them, since oxlint can't list
 the rest.
 
-| Plugin                                      | Enabled | Off | Not enabled |
-| ------------------------------------------- | ------- | --- | ----------- |
-| [eslint](#eslint)                           | 137     | 4   | 46          |
-| [import](#import)                           | 13      | 1   | 19          |
-| [nextjs](#nextjs)                           | 21      | 0   | 0           |
-| [node](#node)                               | 5       | 0   | 6           |
-| [oxc](#oxc)                                 | 18      | 0   | 9           |
-| [promise](#promise)                         | 10      | 1   | 5           |
-| [react](#react)                             | 47      | 1   | 37          |
-| [react-perf](#react-perf)                   | 0       | 0   | 4           |
-| [typescript](#typescript)                   | 54      | 7   | 52          |
-| [unicorn](#unicorn)                         | 122     | 10  | 6           |
-| [vitest](#vitest)                           | 19      | 0   | 60          |
-| [vue](#vue)                                 | 39      | 0   | 7           |
-| [@tanstack/query](#tanstackquery)           | 7       | 0   | ?           |
-| [de-morgan](#de-morgan)                     | 2       | 0   | ?           |
-| [e18e](#e18e)                               | 20      | 0   | ?           |
-| [perfectionist](#perfectionist)             | 3       | 0   | ?           |
-| [vuejs-accessibility](#vuejs-accessibility) | 20      | 0   | ?           |
+| Plugin                            | Enabled | Off | Not enabled |
+| --------------------------------- | ------- | --- | ----------- |
+| [eslint](#eslint)                 | 137     | 4   | 46          |
+| [import](#import)                 | 13      | 1   | 19          |
+| [nextjs](#nextjs)                 | 21      | 0   | 0           |
+| [node](#node)                     | 5       | 0   | 6           |
+| [oxc](#oxc)                       | 18      | 0   | 9           |
+| [promise](#promise)               | 10      | 1   | 5           |
+| [react](#react)                   | 47      | 1   | 37          |
+| [react-perf](#react-perf)         | 0       | 0   | 4           |
+| [typescript](#typescript)         | 54      | 7   | 52          |
+| [unicorn](#unicorn)               | 122     | 10  | 6           |
+| [vitest](#vitest)                 | 19      | 0   | 60          |
+| [vue](#vue)                       | 39      | 0   | 7           |
+| [@tanstack/query](#tanstackquery) | 7       | 0   | ?           |
+| [de-morgan](#de-morgan)           | 2       | 0   | ?           |
+| [e18e](#e18e)                     | 20      | 0   | ?           |
+| [perfectionist](#perfectionist)   | 3       | 0   | ?           |
 
 ## eslint
 
@@ -907,28 +906,3 @@ the rest.
 | sort-exports       | ✅     | `perfectionist` | JS plugin |
 | sort-named-exports | ✅     | `perfectionist` | JS plugin |
 | sort-named-imports | ✅     | `perfectionist` | JS plugin |
-
-## vuejs-accessibility
-
-| Rule                           | Status | Enabled by | Category  |
-| ------------------------------ | ------ | ---------- | --------- |
-| alt-text                       | ✅     | `vue.a11y` | JS plugin |
-| anchor-has-content             | ✅     | `vue.a11y` | JS plugin |
-| aria-props                     | ✅     | `vue.a11y` | JS plugin |
-| aria-role                      | ✅     | `vue.a11y` | JS plugin |
-| aria-unsupported-elements      | ✅     | `vue.a11y` | JS plugin |
-| click-events-have-key-events   | ✅     | `vue.a11y` | JS plugin |
-| form-control-has-label         | ✅     | `vue.a11y` | JS plugin |
-| heading-has-content            | ✅     | `vue.a11y` | JS plugin |
-| iframe-has-title               | ✅     | `vue.a11y` | JS plugin |
-| interactive-supports-focus     | ✅     | `vue.a11y` | JS plugin |
-| label-has-for                  | ✅     | `vue.a11y` | JS plugin |
-| media-has-caption              | ✅     | `vue.a11y` | JS plugin |
-| mouse-events-have-key-events   | ✅     | `vue.a11y` | JS plugin |
-| no-access-key                  | ✅     | `vue.a11y` | JS plugin |
-| no-autofocus                   | ✅     | `vue.a11y` | JS plugin |
-| no-distracting-elements        | ✅     | `vue.a11y` | JS plugin |
-| no-redundant-roles             | ✅     | `vue.a11y` | JS plugin |
-| no-static-element-interactions | ✅     | `vue.a11y` | JS plugin |
-| role-has-required-aria-props   | ✅     | `vue.a11y` | JS plugin |
-| tabindex-no-positive           | ⚠️     | `vue.a11y` | JS plugin |
