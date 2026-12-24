@@ -250,6 +250,10 @@ function count(rows: Row[], test: (status: Status) => boolean): number {
 
 const isOn = (status: Status) => status === 'error' || status === 'warn'
 
+function anchor(plugin: string): string {
+	return plugin.replaceAll(/[^\w-]/g, '')
+}
+
 const summary = pluginOrder.map(plugin => {
 	const rows = sections.get(plugin) ?? []
 	const on = count(rows, isOn)
@@ -257,7 +261,7 @@ const summary = pluginOrder.map(plugin => {
 	const notOn = jsPlugins.has(plugin)
 		? '?'
 		: count(rows, status => status === undefined)
-	return `| ${plugin} | ${on} | ${off} | ${notOn} |`
+	return `| [${plugin}](#${anchor(plugin)}) | ${on} | ${off} | ${notOn} |`
 })
 
 function statusLabel(status: Status): string {
@@ -267,15 +271,30 @@ function statusLabel(status: Status): string {
 	return status ? `✅ ${status}` : '➖ not enabled'
 }
 
-const allRows = pluginOrder.flatMap(plugin =>
-	(sections.get(plugin) ?? [])
+// GitHub sizes each table by its content. Non-breaking spaces in the header
+// make every column wider than its longest cell, so all tables line up.
+const columns = [
+	['Rule', 112],
+	['Status', 24],
+	['Enabled by', 40],
+	['Category', 20],
+] as const
+const header = [
+	`| ${columns.map(([label, width]) => label + '&nbsp;'.repeat(width)).join(' | ')} |`,
+	`| ${columns.map(() => '---').join(' | ')} |`,
+].join('\n')
+
+function table(plugin: string): string {
+	const js = jsPlugins.has(plugin)
+	const rows = (sections.get(plugin) ?? [])
 		.toSorted((a, b) => a.name.localeCompare(b.name))
 		.map(row => {
 			const name = row.url ? `[\`${row.name}\`](${row.url})` : `\`${row.name}\``
-			const category = jsPlugins.has(plugin) ? 'JS plugin' : row.category
+			const category = js ? 'JS plugin' : row.category
 			return `| ${name} | ${statusLabel(row.status)} | ${row.enabledBy} | ${category} |`
-		}),
-)
+		})
+	return `## ${plugin}\n\n${header}\n${rows.join('\n')}`
+}
 
 const skipped = [...nativePlugins]
 	.filter(plugin => !usedPlugins.has(plugin))
@@ -299,17 +318,11 @@ it on. Generated from \`src/oxlint/configs\` by \`pnpm build\`.
 - Rules of JS plugins are listed only when this config sets them: oxlint can't
   list the rest, so their **Not enabled** count is \`?\`.
 
-## Summary
-
 | Plugin | Enabled | Off | Not enabled |
 | --- | --- | --- | --- |
 ${summary.join('\n')}
 
-## All rules
-
-| Rule | Status | Enabled by | Category |
-| --- | --- | --- | --- |
-${allRows.join('\n')}
+${pluginOrder.map(plugin => table(plugin)).join('\n\n')}
 `
 
 const formatted = execFileSync(
