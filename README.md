@@ -1,8 +1,7 @@
 # OXC Config Fans
 
 Opinionated and flexible [oxlint][oxlint] and [oxfmt][oxfmt] configs with
-[TypeScript][typescript], [Vue][vue], [React][react], [Next.js][nextjs] support —
-the OXC counterpart of [eslint-config-fans][eslint-config-fans].
+[TypeScript][typescript], [Vue][vue], [React][react], [Next.js][nextjs] support.
 
 - **Modern**: Rust-powered toolchain with pregenerated TypeScript definitions
 - **Strict**: Opinionated and rigorous linting rules for better code quality
@@ -20,7 +19,7 @@ the OXC counterpart of [eslint-config-fans][eslint-config-fans].
 [`perfectionist`][perfectionist], [`vuejs-accessibility`][vue-a11y],
 [`@tanstack/query`][eslint-plugin-query]
 
-[**View unsupported rules**][unsupported-rules]
+[**View all rules**][rules]
 
 ## Table of Contents
 
@@ -51,7 +50,7 @@ the OXC counterpart of [eslint-config-fans][eslint-config-fans].
     - [Next.js](#nextjs)
     - [Astro](#astro-1)
     - [Not Supported Frameworks](#not-supported-frameworks)
-- [Not Supported](#not-supported)
+- [Rules](#rules)
 - [Inspired By](#inspired-by)
 - [Contributing](#contributing)
 
@@ -183,16 +182,12 @@ export default defineConfig({ sortImports: true }, { printWidth: 100 })
 faster than ESLint, designed for performance-critical workflows, making it
 perfect for large codebases and CI environments.
 
-> **Note:** oxlint doesn't support all ESLint rules yet.
-> Check the [generated list of unsupported rules][unsupported-rules] to see
-> which rules from [eslint-config-fans][eslint-config-fans] are not available.
-
 ### Usage
 
 Install the packages:
 
 ```bash
-pnpm add -D oxc-config-fans oxlint @e18e/eslint-plugin eslint-plugin-de-morgan
+pnpm add -D oxc-config-fans oxlint tsrs @e18e/eslint-plugin eslint-plugin-de-morgan
 ```
 
 Create `oxlint.config.ts` in your project root:
@@ -282,11 +277,12 @@ See the [oxlint config reference][oxlint-config-ref] for all available categorie
 
 #### TypeScript
 
-Enable TypeScript-specific lint rules. Requires `oxlint-tsgolint`:
+Enable TypeScript-specific lint rules. Type-aware rules run on
+[`tsrs`][tsrs] from the install command above. To use
+[`oxlint-tsgolint`][tsgolint] instead, install it in place of `tsrs`.
 
-```bash
-pnpm add -D oxlint-tsgolint
-```
+Both bundle their own TypeScript 7.1, so your `tsconfig.json` must be valid for
+TypeScript 7: removed options such as `baseUrl` are reported as `tsconfig-error`.
 
 ```typescript
 export default defineConfig({
@@ -296,7 +292,7 @@ export default defineConfig({
 
 This enables TypeScript rules for `.ts`, `.vue` and `.astro` files and
 type-aware linting (`typeAware` and `typeCheck`). Type-aware rules run only on
-`.ts` files: tsgolint doesn't type-check `.vue` and `.astro` script blocks.
+`.ts` files: neither backend type-checks `.vue` and `.astro` script blocks.
 Enabled rules include `typescript/no-explicit-any`,
 `typescript/consistent-type-definitions`, and `typescript/no-misused-promises`.
 
@@ -331,8 +327,7 @@ export default defineConfig({
 })
 ```
 
-> **Note:** Unlike [eslint-config-fans][eslint-config-fans], fine-grained control
-> over individual rule sets (`modernization`, `moduleReplacements`, `performanceImprovements`)
+> **Note:** Fine-grained control over individual rule sets (`modernization`, `moduleReplacements`, `performanceImprovements`)
 > is not yet supported.
 
 #### Named Import and Export Sorting
@@ -466,22 +461,19 @@ In opinionated mode, components use PascalCase filenames and pages
 
 #### Not Supported Frameworks
 
-[**Nuxt**][nuxt-eslint] from [eslint-config-fans][eslint-config-fans]
-is not yet supported.
+[**Nuxt**][nuxt-eslint] is not yet supported.
 
-## Not Supported
+## Rules
 
-oxlint doesn't support all ESLint rules from [eslint-config-fans][eslint-config-fans].
-See the [full list of unsupported rules][unsupported-rules].
-
-> We recommend running oxlint alongside [eslint-config-fans][eslint-config-fans] —
-> oxlint for fast feedback during development, ESLint for comprehensive checks in CI.
-> See the [official guide on running both together][oxlint-eslint-together].
+[RULES.md][rules] lists every native oxlint rule of the plugins this config
+uses: enabled, turned off, and not configured yet. `pnpm build` regenerates it,
+and CI fails when it is out of date, so new oxlint rules show up for review.
 
 ## Inspired By
 
 This configuration is inspired by and builds upon the excellent work of:
 
+- [eslint-config-fans][eslint-config-fans], the ESLint config this package started from
 - [@logux/oxc-configs][logux-oxc-config]
 - [@logux/eslint-config][logux-config]
 - [@sxzz/eslint-config][sxzz-config]
@@ -501,6 +493,8 @@ All versions follow [Semantic Versioning][semver].
 
 [fans]: https://fans.dev/
 [oxlint]: https://oxc.rs/docs/guide/usage/linter.html
+[tsrs]: https://github.com/oxc-project/tsrs
+[tsgolint]: https://github.com/oxc-project/tsgolint
 [oxfmt]: https://oxc.rs/docs/guide/usage/formatter.html
 [voidzero]: https://voidzero.dev/
 [oxlint-js]: https://oxc.rs/docs/guide/usage/linter/plugins.html#eslint
@@ -521,7 +515,6 @@ All versions follow [Semantic Versioning][semver].
 [oxfmt-config-ref]: https://oxc.rs/docs/guide/usage/formatter/quickstart.html#create-a-config-file
 [oxfmt-sort-imports]: https://oxc.rs/docs/guide/usage/formatter/sorting.html#sort-imports
 [oxfmt-sort-tailwind]: https://oxc.rs/docs/guide/usage/formatter/sorting.html#sort-tailwind-css-classes
-[oxlint-eslint-together]: https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint.html#running-oxlint-and-eslint-together
 [nuxt-eslint]: https://eslint.nuxt.com/
 [astro]: https://astro.build/
 [eslint-plugin-astro]: https://ota-meshi.github.io/eslint-plugin-astro/
@@ -531,5 +524,5 @@ All versions follow [Semantic Versioning][semver].
 [sxzz-config]: https://github.com/sxzz/eslint-config
 [antfu-config]: https://github.com/antfu/eslint-config
 [eslint-config-fans]: https://github.com/fandsdev/eslint-config-fans
-[unsupported-rules]: ./UNSUPPORTED-RULES.md
+[rules]: ./RULES.md
 [semver]: https://semver.org/
