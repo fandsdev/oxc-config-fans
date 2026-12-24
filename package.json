@@ -21,10 +21,10 @@
     "prepare": "simple-git-hooks",
     "test:format": "oxfmt --check",
     "test:lint": "oxlint",
-    "test:rules": "node --experimental-strip-types scripts/rules.ts --check",
+    "test:rules": "node --experimental-strip-types scripts/generate-rules.ts --check",
     "test:dedupe": "pnpm dedupe --check",
     "test": "pnpm run /^test:/",
-    "build": "node --experimental-strip-types scripts/rules.ts",
+    "build": "node --experimental-strip-types scripts/generate-rules.ts",
     "format": "oxfmt"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
 import { defineConfig } from '../src/oxlint/index.js'
 
-// `scripts/rules.ts` passes options through this variable to see what each
-// option enables. Without it, every option is on.
+// `scripts/generate-rules.ts` passes options through this variable to see
+// what each option enables. Without it, every option is on.
 const options = process.env.RULES_OPTIONS
 	? JSON.parse(process.env.RULES_OPTIONS)
 	: {
