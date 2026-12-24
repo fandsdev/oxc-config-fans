@@ -5,7 +5,13 @@
 // stale, so new oxlint rules and config changes show up in CI.
 
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from 'node:fs'
 import path from 'node:path'
 
 interface OxlintRule {
@@ -34,6 +40,18 @@ const root = process.cwd()
 const output = path.join(root, 'RULES.md')
 const bin = path.join(root, 'node_modules', '.bin')
 
+const allOptions = {
+	typescript: true,
+	vue: { a11y: true },
+	react: true,
+	nextjs: true,
+	astro: true,
+	query: true,
+	vitest: true,
+	perfectionist: true,
+	opinionated: true,
+}
+
 // Each option on its own, then combined with `opinionated`, which adds rules
 // only next to other options.
 const singleOptions: [string, Record<string, unknown>][] = [
@@ -59,15 +77,11 @@ const variants: [string, Record<string, unknown>][] = [
 		]),
 ]
 
-function run(args: string[], options?: Record<string, unknown>): unknown {
-	const env = options
-		? { ...process.env, RULES_OPTIONS: JSON.stringify(options) }
-		: process.env
+function run(args: string[]): unknown {
 	return JSON.parse(
 		execFileSync(path.join(bin, 'oxlint'), args, {
 			cwd: root,
 			encoding: 'utf8',
-			env,
 		}),
 	)
 }
@@ -85,11 +99,21 @@ function isConfig(value: unknown): value is ResolvedConfig {
 	return typeof value === 'object' && value !== null && 'rules' in value
 }
 
-function loadConfig(options?: Record<string, unknown>): ResolvedConfig {
-	const config = run(
-		['-c', 'scripts/rules.config.ts', '--print-config'],
-		options,
+// Config files live inside the repo so oxlint can resolve the JS plugins.
+mkdirSync(path.join(root, 'node_modules', '.cache'), { recursive: true })
+const tmp = mkdtempSync(path.join(root, 'node_modules', '.cache', 'rules-'))
+const entry = path.join(root, 'src', 'oxlint', 'index.js')
+let configCount = 0
+
+function loadConfig(options: Record<string, unknown>): ResolvedConfig {
+	configCount += 1
+	const file = path.join(tmp, `${configCount}.config.mjs`)
+	writeFileSync(
+		file,
+		`import { defineConfig } from ${JSON.stringify(entry)}\n` +
+			`export default defineConfig(${JSON.stringify(options)})\n`,
 	)
+	const config = run(['-c', file, '--print-config'])
 	if (!isConfig(config)) {
 		throw new Error('Unexpected `oxlint --print-config` output')
 	}
@@ -164,11 +188,14 @@ const rules = run(['--rules', '--format=json'])
 if (!isRuleList(rules)) {
 	throw new Error('Unexpected `oxlint --rules` output')
 }
-const full = loadConfig()
-const configs = variants.map(([name, options]): [string, ResolvedConfig] => [
-	name,
-	loadConfig(options),
-])
+let full: ResolvedConfig
+let configs: [string, ResolvedConfig][]
+try {
+	full = loadConfig(allOptions)
+	configs = variants.map(([name, options]) => [name, loadConfig(options)])
+} finally {
+	rmSync(tmp, { force: true, recursive: true })
+}
 
 // The first option, in `variants` order, that gives a rule its final status.
 function enabledBy(status: (config: ResolvedConfig) => Status): string {
@@ -264,23 +291,26 @@ const summary = pluginOrder.map(plugin => {
 	return `| [${plugin}](#${anchor(plugin)}) | ${on} | ${off} | ${notOn} |`
 })
 
-function statusLabel(status: Status): string {
-	if (status === 'off') {
-		return '🚫 off'
-	}
-	return status ? `✅ ${status}` : '➖ not enabled'
+const statusIcons: Record<string, string> = {
+	error: '✅',
+	off: '🚫',
+	warn: '⚠️',
 }
 
-// GitHub sizes each table by its content. Non-breaking spaces in the header
-// make every column wider than its longest cell, so all tables line up.
+// GitHub sizes each table by its content. An empty image of fixed width in each
+// header cell keeps the columns, and so the tables, the same width.
 const columns = [
-	['Rule', 112],
-	['Status', 24],
-	['Enabled by', 40],
-	['Category', 20],
+	['Rule', 400],
+	['Status', 0],
+	['Enabled by', 170],
+	['Category', 95],
 ] as const
 const header = [
-	`| ${columns.map(([label, width]) => label + '&nbsp;'.repeat(width)).join(' | ')} |`,
+	`| ${columns
+		.map(([label, width]) =>
+			width ? `${label}<br><img width="${width}" height="0">` : label,
+		)
+		.join(' | ')} |`,
 	`| ${columns.map(() => '---').join(' | ')} |`,
 ].join('\n')
 
@@ -289,9 +319,13 @@ function table(plugin: string): string {
 	const rows = (sections.get(plugin) ?? [])
 		.toSorted((a, b) => a.name.localeCompare(b.name))
 		.map(row => {
-			const name = row.url ? `[\`${row.name}\`](${row.url})` : `\`${row.name}\``
+			const short = row.name.startsWith(`${plugin}/`)
+				? row.name.slice(plugin.length + 1)
+				: row.name
+			const name = row.url ? `[${short}](${row.url})` : short
+			const status = row.status ? statusIcons[row.status] : ''
 			const category = js ? 'JS plugin' : row.category
-			return `| ${name} | ${statusLabel(row.status)} | ${row.enabledBy} | ${category} |`
+			return `| ${name} | ${status} | ${row.enabledBy} | ${category} |`
 		})
 	return `## ${plugin}\n\n${header}\n${rows.join('\n')}`
 }
@@ -307,16 +341,18 @@ const markdown = `# Rules
 Every rule this config can enable, with its status and the option that turns
 it on. Generated from \`src/oxlint/configs\` by \`pnpm build\`.
 
-- **Status**: ✅ \`error\` or \`warn\` means the rule is on. 🚫 \`off\` means
-  it is turned off on purpose. ➖ \`not enabled\` means oxlint has the rule, but
-  this config doesn't turn it on.
-- **Enabled by**: the option that sets this status. \`default\` means no
-  option is needed.
-- A rule that differs between files shows its strictest status: \`error\` in
-  \`.ts\` files and \`off\` in tests shows \`error\`.
-- Plugins this config never enables are left out: ${skipped}.
-- Rules of JS plugins are listed only when this config sets them: oxlint can't
-  list the rest, so their **Not enabled** count is \`?\`.
+✅ Enabled as an error.\\
+⚠️ Enabled as a warning.\\
+🚫 Turned off on purpose.\\
+No icon: oxlint has the rule, but this config doesn't enable it.
+
+**Enabled by** is the option that sets the status, \`default\` means no
+option is needed. A rule that differs between files shows its strictest
+status, so \`error\` in \`.ts\` files and \`off\` in tests counts as ✅.
+
+Plugins this config never enables are left out: ${skipped}. Rules of JS
+plugins are listed only when this config sets them, since oxlint can't list
+the rest.
 
 | Plugin | Enabled | Off | Not enabled |
 | --- | --- | --- | --- |
