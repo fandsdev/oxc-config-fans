@@ -1,0 +1,15 @@
+---
+interface Props {
+	names: Array<string> // error: typescript/array-type
+	value: any // error: typescript/no-explicit-any
+}
+
+const { names, value } = Astro.props
+console.log(value) // error: no-console
+---
+
+<h1>{names.join(', ')}</h1>
+
+<script>
+	console.log(document.title) // error: no-console
+</script>

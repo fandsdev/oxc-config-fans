@@ -474,9 +474,9 @@ via `.d.ts` files — no compilation step required.
 pnpm add -D github:fandsdev/oxc-config-fans
 ```
 
-`pnpm test:unit` runs oxlint with this config on short code samples and checks
-which rules they break. Each test in `test/oxlint.test.ts` holds the options, the
-code and the expected rules.
+`pnpm test:unit` runs oxlint with every option enabled on the files from
+`test/files`. A comment such as `// error: no-console` marks a line that must
+break this rule, all other lines must have no errors.
 
 All versions follow [Semantic Versioning][semver].
 
