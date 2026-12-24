@@ -297,22 +297,8 @@ const statusIcons: Record<string, string> = {
 	warn: '⚠️',
 }
 
-// GitHub sizes each table by its content. An empty image of fixed width in each
-// header cell keeps the columns, and so the tables, the same width.
-const columns = [
-	['Rule', 400],
-	['Status', 0],
-	['Enabled by', 170],
-	['Category', 95],
-] as const
-const header = [
-	`| ${columns
-		.map(([label, width]) =>
-			width ? `${label}<br><img width="${width}" height="0">` : label,
-		)
-		.join(' | ')} |`,
-	`| ${columns.map(() => '---').join(' | ')} |`,
-].join('\n')
+const header =
+	'| Rule | Status | Enabled by | Category |\n| --- | --- | --- | --- |'
 
 function table(plugin: string): string {
 	const js = jsPlugins.has(plugin)
