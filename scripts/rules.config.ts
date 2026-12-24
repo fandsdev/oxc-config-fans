@@ -1,14 +1,19 @@
 import { defineConfig } from '../src/oxlint/index.js'
 
-// Every option enabled, so `scripts/rules.ts` sees all rules the package can turn on.
-export default defineConfig({
-	typescript: true,
-	vue: { a11y: true },
-	react: true,
-	nextjs: true,
-	astro: true,
-	query: true,
-	vitest: true,
-	perfectionist: true,
-	opinionated: true,
-})
+// `scripts/rules.ts` passes options through this variable to see what each
+// option enables. Without it, every option is on.
+const options = process.env.RULES_OPTIONS
+	? JSON.parse(process.env.RULES_OPTIONS)
+	: {
+			typescript: true,
+			vue: { a11y: true },
+			react: true,
+			nextjs: true,
+			astro: true,
+			query: true,
+			vitest: true,
+			perfectionist: true,
+			opinionated: true,
+		}
+
+export default defineConfig(options)

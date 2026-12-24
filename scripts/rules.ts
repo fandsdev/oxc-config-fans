@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-// Generates RULES.md: every native oxlint rule of the plugins we use, split into
-// enabled, turned off and not configured. `--check` fails if RULES.md is stale,
-// so an oxlint update with new rules shows up in CI.
+// Generates RULES.md, a catalog of every rule this config can enable: its
+// status and the option that turns it on. `--check` fails if RULES.md is
+// stale, so new oxlint rules and config changes show up in CI.
 
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -19,7 +19,6 @@ type Severity = string | [string, ...unknown[]]
 
 interface ResolvedConfig {
 	categories?: Record<string, string>
-	jsPlugins?: (string | { name: string; specifier: string })[]
 	overrides?: {
 		plugins?: string[]
 		rules?: Record<string, Severity>
@@ -28,14 +27,49 @@ interface ResolvedConfig {
 	rules?: Record<string, Severity>
 }
 
-type Status = 'enabled' | 'not-configured' | 'off'
+// `undefined`: the plugin is used, but the rule is not turned on.
+type Status = 'error' | 'off' | 'warn' | undefined
 
 const root = process.cwd()
 const output = path.join(root, 'RULES.md')
-const oxlint = path.join(root, 'node_modules', '.bin', 'oxlint')
+const bin = path.join(root, 'node_modules', '.bin')
 
-function run(args: string[]): unknown {
-	return JSON.parse(execFileSync(oxlint, args, { cwd: root, encoding: 'utf8' }))
+// Each option on its own, then combined with `opinionated`, which adds rules
+// only next to other options.
+const singleOptions: [string, Record<string, unknown>][] = [
+	['typescript', { typescript: true }],
+	['vue', { vue: true }],
+	['vue.a11y', { vue: { a11y: true } }],
+	['react', { react: true }],
+	['nextjs', { nextjs: true }],
+	['astro', { astro: true }],
+	['query', { query: true }],
+	['vitest', { vitest: true }],
+	['perfectionist', { perfectionist: true }],
+	['opinionated', { opinionated: true }],
+]
+const variants: [string, Record<string, unknown>][] = [
+	['default', {}],
+	...singleOptions,
+	...singleOptions
+		.filter(([name]) => name !== 'opinionated')
+		.map(([name, options]): [string, Record<string, unknown>] => [
+			`opinionated + ${name}`,
+			{ ...options, opinionated: true },
+		]),
+]
+
+function run(args: string[], options?: Record<string, unknown>): unknown {
+	const env = options
+		? { ...process.env, RULES_OPTIONS: JSON.stringify(options) }
+		: process.env
+	return JSON.parse(
+		execFileSync(path.join(bin, 'oxlint'), args, {
+			cwd: root,
+			encoding: 'utf8',
+			env,
+		}),
+	)
 }
 
 function isRuleList(value: unknown): value is OxlintRule[] {
@@ -51,6 +85,17 @@ function isConfig(value: unknown): value is ResolvedConfig {
 	return typeof value === 'object' && value !== null && 'rules' in value
 }
 
+function loadConfig(options?: Record<string, unknown>): ResolvedConfig {
+	const config = run(
+		['-c', 'scripts/rules.config.ts', '--print-config'],
+		options,
+	)
+	if (!isConfig(config)) {
+		throw new Error('Unexpected `oxlint --print-config` output')
+	}
+	return config
+}
+
 // `--rules` names plugins with underscores, configs use dashes.
 function pluginName(scope: string): string {
 	return scope.replaceAll('_', '-')
@@ -62,115 +107,219 @@ function ruleName(rule: OxlintRule): string {
 		: `${pluginName(rule.scope)}/${rule.value}`
 }
 
-function level(severity: Severity): string {
-	return Array.isArray(severity) ? severity[0] : severity
+function toStatus(severity: Severity): Status {
+	const level = Array.isArray(severity) ? severity[0] : severity
+	if (level === 'allow' || level === 'off') {
+		return 'off'
+	}
+	return level === 'warn' ? 'warn' : 'error'
+}
+
+const strictness: Status[] = [undefined, 'off', 'warn', 'error']
+
+function strictest(statuses: Status[]): Status {
+	let result: Status
+	for (const status of statuses) {
+		if (strictness.indexOf(status) > strictness.indexOf(result)) {
+			result = status
+		}
+	}
+	return result
+}
+
+function scopesOf(config: ResolvedConfig): ResolvedConfig[] {
+	return [config, ...(config.overrides ?? [])]
+}
+
+function pluginsOf(config: ResolvedConfig): Set<string> {
+	return new Set([
+		'eslint',
+		...scopesOf(config).flatMap(scope => scope.plugins ?? []),
+	])
+}
+
+// The status of a configured rule, strictest across root and overrides.
+function configuredStatus(config: ResolvedConfig, name: string): Status {
+	return strictest(
+		scopesOf(config)
+			.map(scope => scope.rules?.[name])
+			.filter(severity => severity !== undefined)
+			.map(toStatus),
+	)
+}
+
+function nativeStatus(config: ResolvedConfig, rule: OxlintRule): Status {
+	const configured = configuredStatus(config, ruleName(rule))
+	if (configured || !pluginsOf(config).has(pluginName(rule.scope))) {
+		return configured
+	}
+	// Categories also apply to plugins that are enabled only in overrides.
+	const category = config.categories?.[rule.category]
+	return category && category !== 'off' && category !== 'allow'
+		? toStatus(category)
+		: undefined
 }
 
 const rules = run(['--rules', '--format=json'])
-const config = run(['-c', 'scripts/rules.config.ts', '--print-config'])
-if (!isRuleList(rules) || !isConfig(config)) {
-	throw new Error('Unexpected oxlint output')
+if (!isRuleList(rules)) {
+	throw new Error('Unexpected `oxlint --rules` output')
 }
-
-const overrides = config.overrides ?? []
-const scopes = [config, ...overrides]
-const plugins = new Set([
-	'eslint',
-	...scopes.flatMap(scope => scope.plugins ?? []),
+const full = loadConfig()
+const configs = variants.map(([name, options]): [string, ResolvedConfig] => [
+	name,
+	loadConfig(options),
 ])
-const categories = new Set(
-	Object.entries(config.categories ?? {})
-		.filter(([, value]) => value !== 'off' && value !== 'allow')
-		.map(([category]) => category),
-)
 
-function status(rule: OxlintRule): Status | undefined {
-	const name = ruleName(rule)
-	const levels = scopes
-		.map(scope => scope.rules?.[name])
-		.filter(severity => severity !== undefined)
-		.map(level)
-	if (levels.some(value => value !== 'allow' && value !== 'off')) {
-		return 'enabled'
+// The first option, in `variants` order, that gives a rule its final status.
+function enabledBy(status: (config: ResolvedConfig) => Status): string {
+	const target = status(full)
+	if (!target) {
+		return ''
 	}
-	if (levels.length > 0) {
-		return 'off'
-	}
-	if (!plugins.has(pluginName(rule.scope))) {
-		return undefined
-	}
-	// Categories also apply to plugins that are enabled only in overrides.
-	return categories.has(rule.category) ? 'enabled' : 'not-configured'
+	const match = configs.find(([, config]) => status(config) === target)
+	return match ? `\`${match[0]}\`` : 'several options'
 }
 
-const groups: Record<Status, OxlintRule[]> = {
-	'enabled': [],
-	'not-configured': [],
-	'off': [],
+interface Row {
+	category: string
+	enabledBy: string
+	name: string
+	status: Status
+	url: string
 }
+
+const nativePlugins = new Set(rules.map(rule => pluginName(rule.scope)))
+const usedPlugins = pluginsOf(full)
+const sections = new Map<string, Row[]>()
+
+function addRow(plugin: string, row: Row) {
+	const rows = sections.get(plugin) ?? []
+	rows.push(row)
+	sections.set(plugin, rows)
+}
+
 for (const rule of rules) {
-	const result = status(rule)
-	if (result) {
-		groups[result].push(rule)
+	const plugin = pluginName(rule.scope)
+	if (!usedPlugins.has(plugin)) {
+		continue
 	}
+	addRow(plugin, {
+		category: rule.category,
+		enabledBy: enabledBy(config => nativeStatus(config, rule)),
+		name: ruleName(rule),
+		status: nativeStatus(full, rule),
+		url: rule.docs_url,
+	})
 }
 
-const byName = (a: OxlintRule, b: OxlintRule) =>
-	ruleName(a).localeCompare(ruleName(b))
-
-function count(list: OxlintRule[], scope: string): number {
-	return list.filter(rule => rule.scope === scope).length
-}
-
-const usedScopes = [...new Set(rules.map(rule => rule.scope))]
-	.filter(scope => plugins.has(pluginName(scope)))
-	.toSorted()
-
-const summary = usedScopes.map(
-	scope =>
-		`- \`${pluginName(scope)}\`: ${count(groups.enabled, scope)} enabled, ` +
-		`${count(groups.off, scope)} off, ` +
-		`${count(groups['not-configured'], scope)} not configured`,
+// JS plugins don't appear in `--rules`, so only their configured rules are known.
+const jsRuleNames = new Set(
+	scopesOf(full)
+		.flatMap(scope => Object.keys(scope.rules ?? {}))
+		.filter(name => {
+			const slash = name.lastIndexOf('/')
+			return slash !== -1 && !nativePlugins.has(name.slice(0, slash))
+		}),
 )
-
-const jsPlugins = (config.jsPlugins ?? [])
-	.map(plugin => (typeof plugin === 'string' ? plugin : plugin.specifier))
-	.toSorted()
-
-function list(items: OxlintRule[]): string {
-	return items
-		.toSorted(byName)
-		.map(rule => `- [\`${ruleName(rule)}\`](${rule.docs_url})`)
-		.join('\n')
+const jsPlugins = new Set<string>()
+for (const name of jsRuleNames) {
+	const plugin = name.slice(0, name.lastIndexOf('/'))
+	jsPlugins.add(plugin)
+	addRow(plugin, {
+		category: '',
+		enabledBy: enabledBy(config => configuredStatus(config, name)),
+		name,
+		status: configuredStatus(full, name),
+		url: '',
+	})
 }
+
+const pluginOrder = [...sections.keys()].toSorted((a, b) => {
+	if (jsPlugins.has(a) !== jsPlugins.has(b)) {
+		return jsPlugins.has(a) ? 1 : -1
+	}
+	if (a === 'eslint' || b === 'eslint') {
+		return a === 'eslint' ? -1 : 1
+	}
+	return a.localeCompare(b)
+})
+
+function count(rows: Row[], test: (status: Status) => boolean): number {
+	return rows.filter(row => test(row.status)).length
+}
+
+const isOn = (status: Status) => status === 'error' || status === 'warn'
+
+function anchor(plugin: string): string {
+	return plugin.replaceAll(/[^\w-]/g, '')
+}
+
+const summary = pluginOrder.map(plugin => {
+	const rows = sections.get(plugin) ?? []
+	const on = count(rows, isOn)
+	const off = count(rows, status => status === 'off')
+	const notOn = jsPlugins.has(plugin)
+		? '?'
+		: count(rows, status => status === undefined)
+	return `| [${plugin}](#${anchor(plugin)}) | ${on} | ${off} | ${notOn} |`
+})
+
+function table(plugin: string): string {
+	const rows = (sections.get(plugin) ?? []).toSorted((a, b) =>
+		a.name.localeCompare(b.name),
+	)
+	const js = jsPlugins.has(plugin)
+	const header = js
+		? '| Rule | Status | Enabled by |\n| --- | --- | --- |'
+		: '| Rule | Status | Enabled by | Category |\n| --- | --- | --- | --- |'
+	const lines = rows.map(row => {
+		const name = row.url ? `[\`${row.name}\`](${row.url})` : `\`${row.name}\``
+		const status = row.status ? `\`${row.status}\`` : '—'
+		return js
+			? `| ${name} | ${status} | ${row.enabledBy} |`
+			: `| ${name} | ${status} | ${row.enabledBy} | ${row.category} |`
+	})
+	const note = js
+		? '\n\nJS plugin: only the rules this config sets are listed.'
+		: ''
+	return `## ${plugin}${note}\n\n${header}\n${lines.join('\n')}`
+}
+
+const skipped = [...nativePlugins]
+	.filter(plugin => !usedPlugins.has(plugin))
+	.toSorted()
+	.map(plugin => `\`${plugin}\``)
+	.join(', ')
 
 const markdown = `# Rules
 
-Native oxlint rules for the plugins this config uses, with every option
-enabled. Generated by \`pnpm build\`, checked by \`pnpm test:rules\`.
+Every rule this config can enable, with its status and the option that turns
+it on. Generated from \`src/oxlint/configs\` by \`pnpm build\`.
 
-- **Enabled:** ${groups.enabled.length} rules
-- **Turned off:** ${groups.off.length} rules
-- **Not configured:** ${groups['not-configured'].length} rules, not reviewed yet
+- **Status**: \`error\` or \`warn\` means the rule is on. \`off\` means it is
+  turned off on purpose. — means oxlint has the rule, but this config doesn't
+  turn it on.
+- **Enabled by**: the option that sets this status. \`default\` means no
+  option is needed.
+- A rule that differs between files shows its strictest status: \`error\` in
+  \`.ts\` files and \`off\` in tests shows \`error\`.
+- Plugins this config never enables are left out: ${skipped}.
 
-Rules of JS plugins (${jsPlugins.map(name => `\`${name}\``).join(', ')}) are
-not listed.
-
-## By plugin
-
+| Plugin | On | Off | Not on |
+| --- | --- | --- | --- |
 ${summary.join('\n')}
 
-## Turned off
-
-${list(groups.off)}
-
-## Not configured
-
-${list(groups['not-configured'])}
+${pluginOrder.map(plugin => table(plugin)).join('\n\n')}
 `
 
+const formatted = execFileSync(
+	path.join(bin, 'oxfmt'),
+	['--stdin-filepath=RULES.md'],
+	{ cwd: root, encoding: 'utf8', input: markdown },
+)
+
 if (process.argv.includes('--check')) {
-	if (readFileSync(output, 'utf8') !== markdown) {
+	if (readFileSync(output, 'utf8') !== formatted) {
 		// oxlint-disable-next-line no-console
 		console.error(
 			'RULES.md is out of date. Run `pnpm build` and review the diff.',
@@ -178,11 +327,7 @@ if (process.argv.includes('--check')) {
 		process.exit(1)
 	}
 } else {
-	writeFileSync(output, markdown, 'utf8')
+	writeFileSync(output, formatted, 'utf8')
 	// oxlint-disable-next-line no-console
-	console.log(
-		`✅ Generated RULES.md (${groups.enabled.length} enabled, ` +
-			`${groups.off.length} off, ` +
-			`${groups['not-configured'].length} not configured)`,
-	)
+	console.log('✅ Generated RULES.md')
 }
