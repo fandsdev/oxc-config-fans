@@ -29,7 +29,7 @@ the rest.
 | [typescript](#typescript)                   | 54      | 7   | 52          |
 | [unicorn](#unicorn)                         | 122     | 10  | 6           |
 | [vitest](#vitest)                           | 19      | 0   | 60          |
-| [vue](#vue)                                 | 39      | 0   | 7           |
+| [vue](#vue)                                 | 37      | 2   | 7           |
 | [@tanstack/query](#tanstackquery)           | 7       | 0   | ?           |
 | [de-morgan](#de-morgan)                     | 2       | 0   | ?           |
 | [e18e](#e18e)                               | 20      | 0   | ?           |
@@ -837,11 +837,11 @@ the rest.
 | [no-reserved-props](https://oxc.rs/docs/guide/usage/linter/rules/vue/no-reserved-props.html)                                           | ✅     | `vue`      | correctness |
 | [no-shared-component-data](https://oxc.rs/docs/guide/usage/linter/rules/vue/no-shared-component-data.html)                             | ✅     | `vue`      | correctness |
 | [no-side-effects-in-computed-properties](https://oxc.rs/docs/guide/usage/linter/rules/vue/no-side-effects-in-computed-properties.html) | ✅     | `vue`      | correctness |
-| [no-this-in-before-route-enter](https://oxc.rs/docs/guide/usage/linter/rules/vue/no-this-in-before-route-enter.html)                   | ✅     | `vue`      | correctness |
+| [no-this-in-before-route-enter](https://oxc.rs/docs/guide/usage/linter/rules/vue/no-this-in-before-route-enter.html)                   | 🚫     | `vue`      | correctness |
 | [no-watch-after-await](https://oxc.rs/docs/guide/usage/linter/rules/vue/no-watch-after-await.html)                                     | ✅     | `vue`      | correctness |
 | [prefer-import-from-vue](https://oxc.rs/docs/guide/usage/linter/rules/vue/prefer-import-from-vue.html)                                 | ✅     | `vue`      | correctness |
 | [prop-name-casing](https://oxc.rs/docs/guide/usage/linter/rules/vue/prop-name-casing.html)                                             | ⚠️     | `vue`      | style       |
-| [require-default-export](https://oxc.rs/docs/guide/usage/linter/rules/vue/require-default-export.html)                                 | ✅     | `vue`      | suspicious  |
+| [require-default-export](https://oxc.rs/docs/guide/usage/linter/rules/vue/require-default-export.html)                                 | 🚫     | `vue`      | suspicious  |
 | [require-default-prop](https://oxc.rs/docs/guide/usage/linter/rules/vue/require-default-prop.html)                                     |        |            | style       |
 | [require-direct-export](https://oxc.rs/docs/guide/usage/linter/rules/vue/require-direct-export.html)                                   |        |            | style       |
 | [require-prop-type-constructor](https://oxc.rs/docs/guide/usage/linter/rules/vue/require-prop-type-constructor.html)                   | ✅     | `vue`      | correctness |
