@@ -250,10 +250,6 @@ function count(rows: Row[], test: (status: Status) => boolean): number {
 
 const isOn = (status: Status) => status === 'error' || status === 'warn'
 
-function anchor(plugin: string): string {
-	return plugin.replaceAll(/[^\w-]/g, '')
-}
-
 const summary = pluginOrder.map(plugin => {
 	const rows = sections.get(plugin) ?? []
 	const on = count(rows, isOn)
@@ -261,29 +257,25 @@ const summary = pluginOrder.map(plugin => {
 	const notOn = jsPlugins.has(plugin)
 		? '?'
 		: count(rows, status => status === undefined)
-	return `| [${plugin}](#${anchor(plugin)}) | ${on} | ${off} | ${notOn} |`
+	return `| ${plugin} | ${on} | ${off} | ${notOn} |`
 })
 
-function table(plugin: string): string {
-	const rows = (sections.get(plugin) ?? []).toSorted((a, b) =>
-		a.name.localeCompare(b.name),
-	)
-	const js = jsPlugins.has(plugin)
-	const header = js
-		? '| Rule | Status | Enabled by |\n| --- | --- | --- |'
-		: '| Rule | Status | Enabled by | Category |\n| --- | --- | --- | --- |'
-	const lines = rows.map(row => {
-		const name = row.url ? `[\`${row.name}\`](${row.url})` : `\`${row.name}\``
-		const status = row.status ? `\`${row.status}\`` : '—'
-		return js
-			? `| ${name} | ${status} | ${row.enabledBy} |`
-			: `| ${name} | ${status} | ${row.enabledBy} | ${row.category} |`
-	})
-	const note = js
-		? '\n\nJS plugin: only the rules this config sets are listed.'
-		: ''
-	return `## ${plugin}${note}\n\n${header}\n${lines.join('\n')}`
+function statusLabel(status: Status): string {
+	if (status === 'off') {
+		return '🚫 off'
+	}
+	return status ? `✅ ${status}` : '➖ not enabled'
 }
+
+const allRows = pluginOrder.flatMap(plugin =>
+	(sections.get(plugin) ?? [])
+		.toSorted((a, b) => a.name.localeCompare(b.name))
+		.map(row => {
+			const name = row.url ? `[\`${row.name}\`](${row.url})` : `\`${row.name}\``
+			const category = jsPlugins.has(plugin) ? 'JS plugin' : row.category
+			return `| ${name} | ${statusLabel(row.status)} | ${row.enabledBy} | ${category} |`
+		}),
+)
 
 const skipped = [...nativePlugins]
 	.filter(plugin => !usedPlugins.has(plugin))
@@ -296,22 +288,28 @@ const markdown = `# Rules
 Every rule this config can enable, with its status and the option that turns
 it on. Generated from \`src/oxlint/configs\` by \`pnpm build\`.
 
-- **Status**: \`error\` or \`warn\` means the rule is on. \`off\` means it is
-  turned off on purpose. — means oxlint has the rule, but this config doesn't
-  turn it on.
+- **Status**: ✅ \`error\` or \`warn\` means the rule is on. 🚫 \`off\` means
+  it is turned off on purpose. ➖ \`not enabled\` means oxlint has the rule, but
+  this config doesn't turn it on.
 - **Enabled by**: the option that sets this status. \`default\` means no
   option is needed.
 - A rule that differs between files shows its strictest status: \`error\` in
   \`.ts\` files and \`off\` in tests shows \`error\`.
 - Plugins this config never enables are left out: ${skipped}.
-- In the summary, **Not enabled** counts the rules marked —. For JS plugins it
-  is \`?\`: oxlint can't list all their rules, only the ones this config sets.
+- Rules of JS plugins are listed only when this config sets them: oxlint can't
+  list the rest, so their **Not enabled** count is \`?\`.
+
+## Summary
 
 | Plugin | Enabled | Off | Not enabled |
 | --- | --- | --- | --- |
 ${summary.join('\n')}
 
-${pluginOrder.map(plugin => table(plugin)).join('\n\n')}
+## All rules
+
+| Rule | Status | Enabled by | Category |
+| --- | --- | --- | --- |
+${allRows.join('\n')}
 `
 
 const formatted = execFileSync(
