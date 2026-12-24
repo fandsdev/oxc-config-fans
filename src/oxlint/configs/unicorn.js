@@ -6,10 +6,12 @@ export default defineConfig({
 		// Disabled, unicorn/no-nested-ternary covers it.
 		'no-nested-ternary': 'off',
 
-		// Disabled to match eslint-config-fans.
+		// Disabled, the `opinionated` option sets a case per file type.
+		'unicorn/filename-case': 'off',
+
+		// unicorn/recommended rules disabled as too strict for everyday code.
 		'unicorn/consistent-function-scoping': 'off',
 		'unicorn/explicit-length-check': 'off',
-		'unicorn/filename-case': 'off',
 		'unicorn/no-abusive-eslint-disable': 'off',
 		'unicorn/no-array-callback-reference': 'off',
 		'unicorn/no-array-for-each': 'off',
@@ -127,11 +129,9 @@ export default defineConfig({
 		// Nursery rules enabled to match unicorn/recommended.
 		'unicorn/no-useless-iterator-to-array': 'error',
 
-		// Additional rules enabled by eslint-config-fans.
+		// Additional rules beyond unicorn/recommended.
 		'unicorn/custom-error-definition': 'error',
-		'unicorn/prefer-import-meta-properties': 'error',
-
-		// Additional rules beyond eslint-config-fans.
 		'unicorn/explicit-timer-delay': 'error',
+		'unicorn/prefer-import-meta-properties': 'error',
 	},
 })
