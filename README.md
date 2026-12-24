@@ -290,9 +290,9 @@ export default defineConfig({
 })
 ```
 
-This enables TypeScript rules for `.ts`, `.vue` and `.astro` files and
-type-aware linting (`typeAware` and `typeCheck`). Type-aware rules run only on
-`.ts` files: neither backend type-checks `.vue` and `.astro` script blocks.
+This enables TypeScript rules for `.ts`, `.tsx`, `.vue` and `.astro` files and
+type-aware linting (`typeAware` and `typeCheck`). Type-aware rules run on `.ts`
+and `.tsx` files only: neither backend type-checks `.vue` and `.astro` script blocks.
 Enabled rules include `typescript/no-explicit-any`,
 `typescript/consistent-type-definitions`, and `typescript/no-misused-promises`.
 

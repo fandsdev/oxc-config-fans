@@ -7,7 +7,7 @@ export default defineConfig({
 	},
 	overrides: [
 		{
-			files: ['**/*.ts', '**/*.vue', '**/*.astro'],
+			files: ['**/*.{ts,tsx,mts,cts}', '**/*.vue', '**/*.astro'],
 			plugins: ['typescript'],
 			rules: {
 				'init-declarations': 'off',
@@ -52,9 +52,9 @@ export default defineConfig({
 		},
 		{
 			files: [
-				'**/__tests__/**/*.{js,ts}',
-				'**/*.spec.{js,ts}',
-				'**/*.test.{js,ts}',
+				'**/__tests__/**/*.{js,jsx,ts,tsx}',
+				'**/*.spec.{js,jsx,ts,tsx}',
+				'**/*.test.{js,jsx,ts,tsx}',
 			],
 			plugins: ['typescript'],
 			rules: {
