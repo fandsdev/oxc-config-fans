@@ -75,7 +75,7 @@
   },
   "nano-staged": {
     "*.{js,ts,json,md,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern",
-    "*.{js,ts}": "oxlint"
+    "*.{js,ts}": "oxlint --no-error-on-unmatched-pattern"
   },
   "engines": {
     "node": ">=22.0.0"
